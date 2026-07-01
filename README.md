@@ -15,7 +15,6 @@ CloudRevolution picks this up and ships it to the domain.
 | `brand/` | Logos (cream + dark marks) and the K. Kistain signature. | yes |
 | `case-studies/` | Four 1:1 posters used in the hero carousel (`22.png`, `25.png`, `28.png`, `31.png`). | yes |
 | `social/may-2026-feed/` | The 24‑card May 2026 Instagram drop (`post-01.png` … `post-24.png`) plus the launch video. The 9 strongest cards run in the marquee on the live site. | yes (subset) |
-| `extracted/` | Original Claude Design project export — `.jsx` / `.css` / `.html` source for animations, posts, and the design system. Reference only, not built or shipped. | no |
 
 ## Conventions
 
