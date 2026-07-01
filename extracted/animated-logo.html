@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>HumanFirstFinance — Final Logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d0a08; color: #f5efe8; font-family: 'League Spartan', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="logos.jsx"></script>
+<script type="text/babel" data-presets="react">
+  function App() {
+    return (
+      <DesignCanvas title="HumanFirstFinance — Locked picks">
+        <DCSection id="locked" title="Final logos" subtitle="06 lockup + 08 HFF. monogram">
+          <DCArtboard id="lockup" label="06 · Lockup — orb + wordmark" width={680} height={400}>
+            <Lockup />
+          </DCArtboard>
+          <DCArtboard id="hff-orb" label="08 · HFF. — breathing orb (1:1)" width={400} height={400}>
+            <HFFOrb />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="context" title="In context — avatar scale" subtitle="56px / 96px / 144px">
+          <DCArtboard id="ctx-row" label="HFF. monogram at avatar sizes" width={680} height={260}>
+            <div style={{ width: '100%', height: '100%', background: '#1a1614', display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 24px' }}>
+              {[56, 96, 144].map((size) => (
+                <div key={size} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+                  <div style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden' }}>
+                    <HFFOrb />
+                  </div>
+                  <div style={{ fontSize: 10, color: '#a89890', letterSpacing: '0.18em', textTransform: 'uppercase', fontFamily: "'League Spartan', sans-serif" }}>{size}px</div>
+                </div>
+              ))}
+            </div>
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

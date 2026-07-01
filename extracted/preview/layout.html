@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Allura&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#111; padding:32px; font-family:'League Spartan',sans-serif; display:flex; gap:40px; align-items:flex-start; }
+
+  /* 1080x1350 → scaled to 320x400 (≈3.375x reduction) */
+  .card {
+    width:320px; height:400px; background:#0A0A0A; position:relative; flex-shrink:0;
+    border:1px solid rgba(255,255,255,.1);
+  }
+
+  /* Padding guides — 96px in source ≈ 28.4px scaled */
+  .guide-top    { position:absolute; top:28px;    left:0; right:0; border-top:1px dashed rgba(238,58,58,.4); }
+  .guide-left   { position:absolute; left:28px;   top:0; bottom:0; border-left:1px dashed rgba(238,58,58,.4); }
+  .guide-right  { position:absolute; right:28px;  top:0; bottom:0; border-left:1px dashed rgba(238,58,58,.4); }
+  .guide-bottom { position:absolute; bottom:19px; left:0; right:0; border-top:1px dashed rgba(238,58,58,.25); } /* 64px sig offset */
+
+  .content { position:absolute; inset:28px; display:flex; flex-direction:column; }
+
+  /* Source 48 → 14, 54 → 16, 44 → 13 */
+  .header-mark { font-size:14px; font-weight:700; color:#fff; line-height:1.15; }
+  .headline    { font-size:16px; font-weight:700; color:#fff; line-height:1.25; margin-top:19px; } /* 64px gap */
+  .headline span { color:#EE3A3A; }
+  .cta         { font-size:13px; font-weight:700; color:#EE3A3A; line-height:1.3; margin-top:9px; } /* 32px gap */
+
+  .sig {
+    position:absolute; bottom:19px; right:19px;
+    font-family:'Allura',cursive; font-size:26px; color:#fff; line-height:1;
+  }
+
+  .pad-tag { position:absolute; font-size:7px; color:rgba(238,58,58,.7); text-transform:uppercase; letter-spacing:.06em; }
+
+  /* annotations */
+  .annotations { flex:1; display:flex; flex-direction:column; gap:14px; padding-top:4px; }
+  .ann-item { display:flex; gap:10px; align-items:flex-start; }
+  .ann-dot  { width:8px; height:8px; flex-shrink:0; margin-top:3px; }
+  .ann-title { font-size:11px; font-weight:700; color:#fff; }
+  .ann-desc  { font-size:10px; color:rgba(255,255,255,.45); line-height:1.55; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="guide-top"></div>
+    <div class="guide-left"></div>
+    <div class="guide-right"></div>
+    <div class="guide-bottom"></div>
+
+    <div class="pad-tag" style="top:7px;left:32px;">96px pad</div>
+    <div class="pad-tag" style="bottom:7px;right:23px;">64px sig</div>
+
+    <div class="content">
+      <div class="header-mark">Human First Finance</div>
+      <div class="headline">You're not paying<br>for advice.<br>You're paying for <span>clarity</span>.</div>
+      <div class="cta">Agree or disagree?</div>
+    </div>
+
+    <div class="sig">-K.Kistain</div>
+  </div>
+
+  <div class="annotations">
+    <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px;">
+      Card Anatomy &mdash; 1080 × 1350 (4:5)
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-dot" style="background:#fff;"></div>
+      <div>
+        <div class="ann-title">Header Mark</div>
+        <div class="ann-desc">Top-left · League Spartan Bold · 48px<br>96px from top + left</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-dot" style="background:#fff;"></div>
+      <div>
+        <div class="ann-title">Headline</div>
+        <div class="ann-desc">League Spartan Bold · 54px · 1.25 leading<br>64px below header mark · max-width ~880px</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-dot" style="background:#EE3A3A;"></div>
+      <div>
+        <div class="ann-title">Red Emphasis</div>
+        <div class="ann-desc">Same size + weight as surrounding text<br>One phrase per post — the tension</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-dot" style="background:#EE3A3A;"></div>
+      <div>
+        <div class="ann-title">CTA Prompt</div>
+        <div class="ann-desc">League Spartan Bold · 44px · 1.3<br>32px below body · white or red</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-dot" style="background:rgba(255,255,255,.6);"></div>
+      <div>
+        <div class="ann-title">Signature</div>
+        <div class="ann-desc">Bottom-right · Allura/Great Vibes · 88px<br>64px from bottom + right edges</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-dot" style="background:rgba(238,58,58,.6);"></div>
+      <div>
+        <div class="ann-title">Padding</div>
+        <div class="ann-desc">96px from top + left + right<br>Signature offset 64px from bottom-right</div>
+      </div>
+    </div>
+
+    <div class="ann-item">
+      <div class="ann-dot" style="background:rgba(255,255,255,.4);"></div>
+      <div>
+        <div class="ann-title">Z-order</div>
+        <div class="ann-desc">Background → B&W image → 55% overlay → Text → Signature</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

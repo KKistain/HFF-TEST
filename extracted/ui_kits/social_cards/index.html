@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HFF Social Post Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Allura&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:#0A0A0A;
+  font-family:'League Spartan',sans-serif;
+  color:#fff;
+  height:100vh;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 440px;
+  grid-template-rows:56px 1fr;
+}
+
+/* Header */
+header {
+  grid-column:1/-1;
+  background:#0d0d0d;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;
+  align-items:center;
+  padding:0 28px;
+  gap:20px;
+}
+.header-brand {
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:rgba(255,255,255,.92);
+}
+.header-sep { color:rgba(255,255,255,.15); }
+.header-sub { font-size:12px; color:rgba(255,255,255,.4); }
+.header-badge {
+  margin-left:auto;
+  background:rgba(238,58,58,.15);
+  border:1px solid rgba(238,58,58,.3);
+  color:#EE3A3A;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  padding:3px 10px;
+  text-transform:uppercase;
+}
+
+/* Canvas */
+.canvas-area {
+  background:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  height:calc(100vh - 56px);
+  overflow:hidden;
+}
+
+/* The card — 4:5 aspect, scaled to fit */
+.card-wrap {
+  /* Scale 1080x1350 → fits viewport */
+  height:calc(100vh - 56px - 64px);
+  aspect-ratio:4/5;
+  position:relative;
+  /* Cap width so on wide screens it doesn't blow up */
+  max-width:calc(100vw - 440px - 80px);
+}
+
+.hff-post {
+  width:100%; height:100%;
+  background:#0A0A0A;
+  position:relative;
+  overflow:hidden;
+  /* Internal coordinate is 1080x1350; we use percentages for scale-fidelity */
+}
+.hff-post.image-backed { background:#1A1A1A; }
+
+.post-photo {
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  filter:grayscale(1);
+  opacity:var(--photo-opacity, .55);
+  transition:opacity .25s;
+  background-size:cover;
+  background-position:center;
+}
+
+.post-overlay {
+  position:absolute; inset:0;
+  background:rgba(0,0,0,0.55);
+}
+
+.post-content {
+  position:absolute; inset:0;
+  /* 96px / 1080 = 8.89% — left + top */
+  padding:8.89% 8.89%;
+  display:flex;
+  flex-direction:column;
+  z-index:1;
+}
+
+/* Sizes set as % of width so they scale with the card.
+   54px / 1080 = 5%, 48 → 4.44%, 44 → 4.07%, 64 → 5.93%, 88 → 8.15% */
+.post-header-mark {
+  font-size:4.44cqw;
+  font-weight:700;
+  color:#fff;
+  line-height:1.15;
+  flex-shrink:0;
+}
+.post-category {
+  font-size:5.93cqw;
+  font-weight:700;
+  color:#fff;
+  line-height:1.1;
+  letter-spacing:.18cqw; /* ~2px at 1080 */
+  text-transform:uppercase;
+  flex-shrink:0;
+}
+
+.post-headline {
+  /* 64px gap = 5.93% */
+  margin-top:5.93%;
+  font-size:5cqw;
+  font-weight:700;
+  color:#fff;
+  line-height:1.25;
+  text-wrap:pretty;
+  max-width:81.5%; /* 880/1080 */
+}
+.post-headline span.r { color:#EE3A3A; }
+.post-headline .hot { color:#EE3A3A; }
+
+.post-cta {
+  margin-top:2.96%; /* 32px */
+  font-size:4.07cqw;
+  font-weight:700;
+  line-height:1.3;
+  color:#fff;
+}
+.post-cta.red { color:#EE3A3A; }
+
+.post-sig {
+  position:absolute;
+  /* 64px / 1350 = 4.74% bottom · 64/1080 = 5.93% right */
+  bottom:4.74%;
+  right:5.93%;
+  font-family:'Allura','Great Vibes',cursive;
+  font-weight:400;
+  font-size:8.15cqw;
+  line-height:1;
+  color:#fff;
+  z-index:2;
+}
+
+.hff-post { container-type:inline-size; }
+
+/* ── Panel ───────────────────────────────────────────── */
+.panel {
+  background:#0d0d0d;
+  border-left:1px solid rgba(255,255,255,.07);
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  height:calc(100vh - 56px);
+}
+
+.panel-section {
+  padding:18px 22px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.panel-title {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.32);
+  margin-bottom:12px;
+}
+
+textarea, input[type=text] {
+  width:100%;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  color:#fff;
+  font-family:'League Spartan',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  padding:11px 12px;
+  outline:none;
+  transition:border-color .2s;
+}
+textarea {
+  resize:vertical;
+  min-height:110px;
+  line-height:1.55;
+}
+textarea:focus, input[type=text]:focus { border-color:rgba(238,58,58,.55); }
+
+label {
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  color:rgba(255,255,255,.55);
+  margin-bottom:6px;
+}
+
+.hint { font-size:10px; color:rgba(255,255,255,.32); margin-top:6px; line-height:1.55; }
+
+input[type=range] {
+  width:100%;
+  accent-color:#EE3A3A;
+  margin-top:4px;
+}
+
+.range-row { display:flex; justify-content:space-between; align-items:center; }
+.range-val { font-size:11px; color:rgba(255,255,255,.55); }
+
+/* Variant pills */
+.variant-row { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.variant-pill {
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.55);
+  font-family:'League Spartan',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  padding:9px;
+  cursor:pointer;
+  letter-spacing:.04em;
+  text-align:center;
+  transition:all .15s;
+}
+.variant-pill:hover { color:#fff; border-color:rgba(255,255,255,.25); }
+.variant-pill.active {
+  background:rgba(238,58,58,.12);
+  border-color:rgba(238,58,58,.4);
+  color:#EE3A3A;
+}
+
+/* Bg presets */
+.bg-presets { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+.bg-preset {
+  aspect-ratio:4/5;
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:border-color .15s;
+  position:relative;
+  overflow:hidden;
+}
+.bg-preset > div { width:100%; height:100%; filter:grayscale(1); opacity:.65; }
+.bg-preset.active { border-color:#EE3A3A; }
+.bg-preset.solid {
+  background:#0A0A0A;
+  border:1px solid rgba(255,255,255,.1);
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; color:rgba(255,255,255,.4);
+}
+.bg-preset.solid.active { border-color:#EE3A3A; }
+
+/* CTA presets */
+.cta-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.cta-chip {
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.65);
+  font-size:11px;
+  font-weight:600;
+  padding:5px 10px;
+  cursor:pointer;
+  transition:all .15s;
+}
+.cta-chip:hover { color:#fff; border-color:rgba(255,255,255,.25); }
+.cta-chip.active {
+  background:rgba(238,58,58,.12);
+  border-color:rgba(238,58,58,.4);
+  color:#EE3A3A;
+}
+
+/* Toggle row */
+.toggle-row { display:flex; gap:14px; align-items:center; }
+.toggle-row input { accent-color:#EE3A3A; width:14px; height:14px; }
+.toggle-row label { margin:0; font-size:12px; color:rgba(255,255,255,.7); font-weight:500; }
+
+/* Export */
+.btn-export {
+  margin:18px 22px;
+  background:#EE3A3A;
+  color:#fff;
+  font-family:'League Spartan',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  border:none;
+  padding:14px;
+  cursor:pointer;
+  transition:background .2s;
+  width:calc(100% - 44px);
+}
+.btn-export:hover { background:#C92A2A; }
+
+.size-note {
+  text-align:center;
+  font-size:10px;
+  color:rgba(255,255,255,.22);
+  padding:6px 22px 18px;
+  line-height:1.55;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">Human First Finance</div>
+  <div class="header-sep">/</div>
+  <div class="header-sub">Social Post Builder · 1080 × 1350</div>
+  <div class="header-badge">UI Kit</div>
+</header>
+
+<!-- Canvas -->
+<div class="canvas-area">
+  <div class="card-wrap">
+    <div class="hff-post" id="hff-post">
+      <div class="post-photo" id="post-photo"></div>
+      <div class="post-overlay" id="post-overlay"></div>
+      <div class="post-content">
+        <div class="post-header-mark" id="header-el">Human First Finance</div>
+        <div class="post-headline" id="headline-el">
+          You're not paying for advice.<br>You're paying for <span class="r">clarity</span>.
+        </div>
+        <div class="post-cta red" id="cta-el">Agree or disagree?</div>
+      </div>
+      <div class="post-sig" id="sig-el">-K.Kistain</div>
+    </div>
+  </div>
+</div>
+
+<!-- Panel -->
+<div class="panel">
+
+  <div class="panel-section">
+    <div class="panel-title">Variant</div>
+    <div class="variant-row">
+      <div class="variant-pill active" data-variant="text-only" onclick="setVariant(this)">Text-only</div>
+      <div class="variant-pill" data-variant="image-backed" onclick="setVariant(this)">Image-backed</div>
+      <div class="variant-pill" data-variant="series-card" onclick="setVariant(this)">Series card</div>
+      <div class="variant-pill" data-variant="hot-take" onclick="setVariant(this)">Hot take</div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-title">Headline</div>
+    <label>Body text · use [red]…[/red] to mark the accent</label>
+    <textarea id="quote-input" placeholder="You're not paying for advice.&#10;You're paying for [red]clarity[/red].">You're not paying for advice.
+You're paying for [red]clarity[/red].</textarea>
+    <div class="hint">Line breaks become new lines. Wrap the tension phrase in <code style="color:#EE3A3A;">[red]…[/red]</code>. One red phrase per post.</div>
+  </div>
+
+  <div class="panel-section" id="header-section">
+    <div class="panel-title">Header / Category</div>
+    <input type="text" id="header-input" value="Human First Finance">
+    <div class="hint">"Human First Finance" by default. For series cards use SAVERS / SPENDERS / INVESTORS.</div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-title">CTA Prompt</div>
+    <input type="text" id="cta-input" value="Agree or disagree?">
+    <div class="toggle-row" style="margin-top:10px;">
+      <input type="checkbox" id="cta-red" checked>
+      <label for="cta-red">Red CTA (stronger pull)</label>
+    </div>
+    <div class="cta-row">
+      <span class="cta-chip active" onclick="setCta(this,'Agree or disagree?')">Agree or disagree?</span>
+      <span class="cta-chip" onclick="setCta(this,'Which one are you?')">Which one are you?</span>
+      <span class="cta-chip" onclick="setCta(this,'Do you relate?')">Do you relate?</span>
+      <span class="cta-chip" onclick="setCta(this,'Is this you?')">Is this you?</span>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-title">Background</div>
+    <div class="bg-presets" id="bg-presets">
+      <div class="bg-preset solid active" data-bg="" onclick="setBg(this)">solid</div>
+      <div class="bg-preset" data-bg="linear-gradient(140deg,#1a1a1a 0%,#2d2d2d 40%,#0a0a0a 100%)" onclick="setBg(this)">
+        <div style="background:linear-gradient(140deg,#1a1a1a 0%,#2d2d2d 40%,#0a0a0a 100%);"></div>
+      </div>
+      <div class="bg-preset" data-bg="radial-gradient(ellipse at 70% 60%,#3a3a3a 0%,#0d0d0d 60%,#000 100%)" onclick="setBg(this)">
+        <div style="background:radial-gradient(ellipse at 70% 60%,#3a3a3a 0%,#0d0d0d 60%,#000 100%);"></div>
+      </div>
+      <div class="bg-preset" data-bg="linear-gradient(180deg,#222 0%,#111 60%,#000 100%)" onclick="setBg(this)">
+        <div style="background:linear-gradient(180deg,#222 0%,#111 60%,#000 100%);"></div>
+      </div>
+      <div class="bg-preset" data-bg="repeating-linear-gradient(135deg,#222 0,#222 8px,#111 8px,#111 16px)" onclick="setBg(this)">
+        <div style="background:repeating-linear-gradient(135deg,#222 0,#222 8px,#111 8px,#111 16px);"></div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:8px;">Solid = pure black. Others stand in for B&W documentary or film-still photos. Drop a real photo via CSS in production.</div>
+
+    <div style="margin-top:14px;">
+      <div class="range-row">
+        <label style="margin:0;">Photo opacity</label>
+        <span class="range-val" id="opacity-val">55%</span>
+      </div>
+      <input type="range" id="opacity-slider" min="10" max="80" value="55" step="1">
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="range-row">
+        <label style="margin:0;">Overlay strength</label>
+        <span class="range-val" id="overlay-val">55%</span>
+      </div>
+      <input type="range" id="overlay-slider" min="0" max="80" value="55" step="1">
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-title">Signature</div>
+    <input type="text" id="sig-input" value="-K.Kistain">
+    <div class="hint">Bottom-right · Allura/Great Vibes script · always present.</div>
+  </div>
+
+  <button class="btn-export" onclick="alert('In production, render at 1080×1350 with html2canvas or a server-side renderer for crisp Instagram quality.')">
+    Export 1080 × 1350
+  </button>
+  <div class="size-note">Preview scales to viewport. Final export should be 1080×1350px (4:5) at 2× pixel ratio.</div>
+</div>
+
+<script>
+  const post = document.getElementById('hff-post');
+  const photo = document.getElementById('post-photo');
+  const overlay = document.getElementById('post-overlay');
+  const headerEl = document.getElementById('header-el');
+  const headlineEl = document.getElementById('headline-el');
+  const ctaEl = document.getElementById('cta-el');
+  const sigEl = document.getElementById('sig-el');
+
+  let variant = 'text-only';
+
+  function renderHeadline() {
+    let raw = document.getElementById('quote-input').value;
+    // Tag conversion: [red]...[/red] → <span class="r">...</span>
+    raw = raw.replace(/\[red\]([\s\S]*?)\[\/red\]/g, '<span class="r">$1</span>');
+    // line breaks
+    raw = raw.replace(/\n/g, '<br>');
+    headlineEl.innerHTML = raw;
+  }
+
+  function renderHeader() {
+    const v = document.getElementById('header-input').value;
+    headerEl.textContent = v;
+    headerEl.classList.toggle('post-category', variant === 'series-card');
+    headerEl.classList.toggle('post-header-mark', variant !== 'series-card');
+  }
+
+  function renderCta() {
+    const v = document.getElementById('cta-input').value;
+    ctaEl.textContent = v;
+    const red = document.getElementById('cta-red').checked;
+    ctaEl.classList.toggle('red', red);
+  }
+
+  function setVariant(el) {
+    document.querySelectorAll('.variant-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    variant = el.dataset.variant;
+
+    // Suggested defaults per variant
+    const headerInput = document.getElementById('header-input');
+    const quoteInput = document.getElementById('quote-input');
+    const ctaInput = document.getElementById('cta-input');
+
+    if (variant === 'series-card') {
+      headerInput.value = 'SAVERS';
+      quoteInput.value = "You'd rather have [red]enough[/red] than impress anyone.";
+      ctaInput.value = 'Do you relate?';
+      post.classList.remove('image-backed');
+    } else if (variant === 'hot-take') {
+      headerInput.value = 'Human First Finance';
+      quoteInput.value = "[red]Hot take:[/red] your salary won't make you rich.\nYour [red]decisions[/red] will.";
+      ctaInput.value = 'Agree or disagree?';
+      post.classList.remove('image-backed');
+    } else if (variant === 'image-backed') {
+      headerInput.value = 'Human First Finance';
+      quoteInput.value = "Behind every business is a person carrying the [red]risk[/red].";
+      ctaInput.value = 'Is this you?';
+      post.classList.add('image-backed');
+      // Force a non-solid preset
+      const firstImagePreset = document.querySelectorAll('.bg-preset:not(.solid)')[0];
+      if (firstImagePreset) setBg(firstImagePreset);
+    } else {
+      headerInput.value = 'Human First Finance';
+      quoteInput.value = "You're not paying for advice.\nYou're paying for [red]clarity[/red].";
+      ctaInput.value = 'Agree or disagree?';
+      post.classList.remove('image-backed');
+    }
+
+    renderAll();
+  }
+
+  function setCta(chip, txt) {
+    document.querySelectorAll('.cta-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    document.getElementById('cta-input').value = txt;
+    renderCta();
+  }
+
+  function setBg(preset) {
+    document.querySelectorAll('.bg-preset').forEach(p => p.classList.remove('active'));
+    preset.classList.add('active');
+    const bg = preset.dataset.bg;
+    if (!bg) {
+      photo.style.background = '';
+      photo.style.opacity = '0';
+      overlay.style.opacity = '0';
+    } else {
+      photo.style.background = bg;
+      photo.style.opacity = (document.getElementById('opacity-slider').value / 100);
+      overlay.style.opacity = (document.getElementById('overlay-slider').value / 100);
+    }
+  }
+
+  function renderAll() {
+    renderHeadline();
+    renderHeader();
+    renderCta();
+    sigEl.textContent = document.getElementById('sig-input').value;
+  }
+
+  // Wire inputs
+  document.getElementById('quote-input').addEventListener('input', renderHeadline);
+  document.getElementById('header-input').addEventListener('input', renderHeader);
+  document.getElementById('cta-input').addEventListener('input', renderCta);
+  document.getElementById('cta-red').addEventListener('change', renderCta);
+  document.getElementById('sig-input').addEventListener('input', () => {
+    sigEl.textContent = document.getElementById('sig-input').value;
+  });
+  document.getElementById('opacity-slider').addEventListener('input', function() {
+    document.getElementById('opacity-val').textContent = this.value + '%';
+    if (photo.style.background) photo.style.opacity = this.value / 100;
+  });
+  document.getElementById('overlay-slider').addEventListener('input', function() {
+    document.getElementById('overlay-val').textContent = this.value + '%';
+    if (photo.style.background) overlay.style.opacity = this.value / 100;
+  });
+
+  renderAll();
+</script>
+</body>
+</html>

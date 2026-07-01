@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Evening · Human First Finance — K. Kistain · Johannesburg</title>
+<meta name="description" content="The Evening Edition: Human First Finance. A South African financial advisory for founders, side hustlers, and small business owners. Free FNA. No products. No pressure.">
+<meta name="theme-color" content="#0b0a08">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper:       #0b0a08;
+    --paper-2:     #141210;
+    --paper-3:     #1a1715;
+    --ink:         #ece4d3;
+    --ink-dim:     rgba(236, 228, 211, 0.68);
+    --ink-muted:   rgba(236, 228, 211, 0.42);
+    --ink-faint:   rgba(236, 228, 211, 0.22);
+    --ink-ghost:   rgba(236, 228, 211, 0.10);
+    --red:         #c8342a;
+    --red-bright:  #e5463a;
+    --red-faint:   rgba(200, 52, 42, 0.14);
+    --red-ghost:   rgba(200, 52, 42, 0.06);
+    --rule:        rgba(236, 228, 211, 0.20);
+    --rule-mid:    rgba(236, 228, 211, 0.35);
+    --rule-strong: rgba(236, 228, 211, 0.60);
+
+    --f-black: 'UnifrakturCook', 'Old English Text MT', serif;
+    --f-disp:  'Playfair Display', 'Times New Roman', serif;
+    --f-body:  'Lora', Georgia, serif;
+    --f-small: 'Cormorant Garamond', Georgia, serif;
+    --f-mono:  'JetBrains Mono', ui-monospace, monospace;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  @media (hover: none), (pointer: coarse) { body { cursor: auto; } }
+  a { color: inherit; text-decoration: none; }
+  button { border: none; background: none; font: inherit; color: inherit; cursor: inherit; }
+  ul, ol { list-style: none; }
+  img { display: block; max-width: 100%; }
+  strong { font-weight: 600; color: var(--ink); }
+  em { font-style: italic; }
+  ::selection { background: var(--red); color: var(--ink); }
+
+  /* ── PAPER TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.13;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 0 0.82  0 0 0 0.65 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 49.85%, rgba(0,0,0,0.35) 49.95%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.35) 50.05%, transparent 50.15%),
+      radial-gradient(ellipse at 50% 50%, transparent 0%, rgba(0,0,0,0.35) 100%);
+    opacity: 0.55;
+  }
+
+  /* ── READING PROGRESS ── */
+  .progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px; width: 0;
+    background: var(--red);
+    z-index: 9999;
+    transition: width 0.1s linear;
+    pointer-events: none;
+  }
+
+  /* ── CURSOR ── */
+  .cursor {
+    position: fixed; top: 0; left: 0;
+    width: 7px; height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    background: var(--red);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    mix-blend-mode: difference;
+    transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), background 0.2s var(--ease), border-color 0.2s;
+  }
+  .cursor.hover {
+    width: 30px; height: 30px;
+    margin: -15px 0 0 -15px;
+    background: transparent;
+    border: 1px solid var(--red);
+  }
+
+  /* ── CONTAINER ── */
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+  @media (max-width: 760px) { .wrap { padding: 0 22px; } }
+
+  /* ── TOP STRIP (sticky editor bar) ── */
+  .topstrip {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--f-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    transition: transform 0.4s var(--ease);
+  }
+  .topstrip-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+  .topstrip .r { color: var(--red); }
+  .topstrip b { color: var(--ink); font-weight: 500; }
+  .topstrip-cta {
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink-dim);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .topstrip-cta:hover { color: var(--red); border-color: var(--red); }
+  @media (max-width: 900px) {
+    .topstrip-inner { padding: 8px 22px; font-size: 9px; letter-spacing: 0.1em; }
+    .topstrip-hide { display: none; }
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    padding: 72px 0 0;
+    text-align: center;
+    margin-top: 36px;
+  }
+  .masthead-genre {
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-dim);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+  }
+  .nameplate {
+    font-family: var(--f-black);
+    font-size: clamp(52px, 11vw, 152px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0;
+    color: var(--ink);
+    text-shadow:
+      1px 0 0 rgba(200, 52, 42, 0.16),
+      -1px 0 0 rgba(80, 170, 200, 0.12);
+  }
+  .masthead-partner {
+    margin-top: 1rem;
+    font-family: var(--f-small);
+    font-size: 1.05rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .masthead-partner .x {
+    color: var(--red);
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 0 0.6em;
+    font-size: 1.15em;
+  }
+
+  .masthead-meta {
+    margin: 2.2rem 0 0;
+    padding: 13px 0;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.6rem;
+  }
+  .masthead-meta .k { color: var(--ink); }
+  .masthead-meta .dot { color: var(--red); }
+  .masthead-meta .hl { color: var(--red); font-weight: 500; }
+
+  @media (max-width: 760px) {
+    .masthead { padding-top: 48px; }
+    .masthead-meta { font-size: 9px; gap: 0.4rem 1rem; letter-spacing: 0.14em; }
+  }
+
+  .leadstrip {
+    margin: 18px 0 52px;
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 1.18rem;
+    text-align: center;
+    color: var(--ink-dim);
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+  .leadstrip b { color: var(--ink); font-weight: 500; font-style: normal; }
+
+  /* ── FRONT PAGE ── */
+  .front {
+    padding: 24px 0 72px;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+  }
+  .front::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--ink);
+    margin-bottom: 6px;
+  }
+  .front-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 960px) { .front-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+  .front-eyebrow {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .front-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .lead-headline {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: clamp(44px, 7.4vw, 98px);
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .lead-headline .italic { font-style: italic; font-weight: 400; text-transform: none; }
+  .lead-headline .red {
+    color: var(--red);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    text-shadow:
+      0.8px 0 0 rgba(80, 170, 200, 0.24),
+      -0.8px 0 0 rgba(229, 70, 58, 0.30);
+  }
+
+  .lead-deck {
+    font-family: var(--f-disp);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(18px, 2.3vw, 26px);
+    line-height: 1.35;
+    color: var(--ink-dim);
+    margin-bottom: 2rem;
+    max-width: 34ch;
+  }
+
+  .lead-byline {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .lead-byline .r { color: var(--red); }
+  .lead-byline b { color: var(--ink); font-weight: 500; }
+
+  .lead-body {
+    font-family: var(--f-body);
+    font-size: 17px;
+    line-height: 1.78;
+    color: var(--ink-dim);
+    columns: 2;
+    column-gap: 2.6rem;
+    column-rule: 1px solid var(--rule);
+  }
+  .lead-body p { margin-bottom: 1.2rem; break-inside: avoid; }
+  .lead-body p:first-child::first-letter {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: 5.4em;
+    line-height: 0.82;
+    float: left;
+    padding: 0.08em 0.14em 0 0;
+    color: var(--red);
+    text-shadow:
+      0.8px 0 0 rgba(80, 170, 200, 0.22),
+      -0.8px 0 0 rgba(229, 70, 58, 0.30);
+  }
+  .lead-body strong { color: var(--ink); }
+  @media (max-width: 760px) { .lead-body { columns: 1; } }
+
+  /* FRONT ASIDE */
+  .front-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .aside-photo {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: var(--paper-2);
+    overflow: hidden;
+    border: 1px solid var(--rule-mid);
+  }
+  .aside-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.15) brightness(0.92) sepia(0.12);
+    mix-blend-mode: lighten;
+  }
+  .aside-photo::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at center, rgba(236,228,211,0.32) 0.7px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  .aside-caption {
+    margin-top: 8px;
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.4;
+  }
+  .aside-caption b { color: var(--ink-dim); font-style: normal; font-weight: 500; }
+
+  .inside {
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--ink);
+  }
+  .inside-head {
+    font-family: var(--f-disp);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+  }
+  .inside-head span:last-child { color: var(--red); font-family: var(--f-mono); font-size: 0.75rem; }
+  .inside ul { display: flex; flex-direction: column; gap: 0.55rem; }
+  .inside li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-family: var(--f-body);
+    font-size: 0.95rem;
+    color: var(--ink-dim);
+  }
+  .inside li a { color: inherit; transition: color 0.2s; }
+  .inside li a:hover { color: var(--red); }
+  .inside li .dot { color: var(--red); font-family: var(--f-mono); font-size: 0.78rem; }
+  .inside li .pg { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.15em; color: var(--ink-muted); }
+
+  .classified-box {
+    padding: 1.6rem 1.4rem;
+    border: 3px double var(--ink);
+    text-align: center;
+  }
+  .classified-label {
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.9rem;
+  }
+  .classified-title {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: 1.65rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.9rem;
+  }
+  .classified-body {
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--ink-dim);
+    margin-bottom: 1.1rem;
+    line-height: 1.45;
+  }
+  .classified-num {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    display: inline-block;
+    padding-top: 0.3rem;
+    border-top: 1px solid var(--ink);
+    transition: color 0.2s;
+  }
+  .classified-num:hover { color: var(--red); }
+
+  /* ── SECTIONS (generic) ── */
+  .section {
+    padding: 96px 0;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  @media (max-width: 760px) { .section { padding: 72px 0; } }
+
+  .section-runhead {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0 16px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 52px;
+  }
+  .section-runhead .folio { color: var(--red); }
+
+  .section-label {
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .section-headline {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: clamp(40px, 6.2vw, 82px);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+  .section-headline .italic { font-style: italic; font-weight: 400; }
+  .section-headline .red { color: var(--red); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.01em; }
+  .section-deck {
+    font-family: var(--f-disp);
+    font-style: italic;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.42;
+    color: var(--ink-dim);
+    max-width: 52ch;
+  }
+
+  .sec-intro {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    padding-bottom: 52px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 52px;
+    align-items: end;
+  }
+  @media (max-width: 900px) { .sec-intro { grid-template-columns: 1fr; gap: 1.5rem; padding-bottom: 32px; margin-bottom: 32px; } }
+
+  /* ── THE GAP ── */
+  .gap-articles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  @media (max-width: 900px) { .gap-articles { grid-template-columns: 1fr; } }
+
+  .gap-article {
+    position: relative;
+    padding: 0 2.4rem;
+  }
+  .gap-article:first-child { padding-left: 0; }
+  .gap-article:last-child { padding-right: 0; }
+  .gap-article + .gap-article { border-left: 1px solid var(--rule); }
+  @media (max-width: 900px) {
+    .gap-article { padding: 0; }
+    .gap-article + .gap-article {
+      padding-left: 0;
+      border-left: none;
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--rule);
+    }
+  }
+  .gap-folio {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .gap-headline {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: clamp(24px, 2.5vw, 34px);
+    line-height: 1.02;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    letter-spacing: -0.005em;
+  }
+  .gap-headline .red { color: var(--red); font-style: italic; font-weight: 400; text-transform: none; }
+  .gap-body {
+    font-family: var(--f-body);
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: var(--ink-dim);
+  }
+  .gap-body::first-letter {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: 3.4em;
+    line-height: 0.85;
+    float: left;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--ink);
+  }
+
+  /* ── BIG PULL QUOTE SPREAD ── */
+  .spread {
+    padding: 140px 0;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+  .spread::before, .spread::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 1px;
+    background: var(--ink);
+  }
+  .spread::before { top: 48px; }
+  .spread::after { bottom: 48px; }
+
+  .spread-mark {
+    font-family: var(--f-disp);
+    font-size: 8rem;
+    line-height: 0.4;
+    color: var(--red);
+    margin-bottom: 1rem;
+    font-style: italic;
+    font-weight: 900;
+  }
+  .spread-text {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: clamp(36px, 5.8vw, 84px);
+    line-height: 1.02;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    max-width: 20ch;
+    margin: 0 auto 1.8rem;
+  }
+  .spread-text .red { color: var(--red); font-style: italic; font-weight: 400; text-transform: none; }
+  .spread-attr {
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 1.22rem;
+    color: var(--ink-dim);
+    letter-spacing: 0.03em;
+  }
+  .spread-attr b { color: var(--ink); font-style: normal; font-weight: 500; }
+
+  /* ── STOP PRESS TICKER ── */
+  .stoppress {
+    padding: 16px 0;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--paper-2);
+    overflow: hidden;
+    position: relative;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    white-space: nowrap;
+  }
+  .stoppress-label {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    padding: 0 22px;
+    background: var(--red);
+    color: var(--ink);
+    font-weight: 500;
+    z-index: 2;
+    border-right: 1.5px solid var(--ink);
+    display: flex; align-items: center;
+  }
+  .stoppress-track {
+    display: inline-flex;
+    white-space: nowrap;
+    padding-left: 160px;
+    animation: marq 75s linear infinite;
+  }
+  .stoppress-item { display: inline-flex; align-items: center; padding-right: 3rem; }
+  .stoppress-item::before { content: '✦'; color: var(--red); margin-right: 3rem; }
+  @keyframes marq {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SERVICES (BUSINESS PAGE) ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule-mid);
+  }
+  @media (max-width: 900px) { .services-grid { grid-template-columns: 1fr; } }
+
+  .service {
+    padding: 2.8rem 2.2rem;
+    border-right: 1px solid var(--rule-mid);
+    position: relative;
+  }
+  .service:last-child { border-right: none; }
+  @media (max-width: 900px) {
+    .service { border-right: none; border-bottom: 1px solid var(--rule-mid); }
+    .service:last-child { border-bottom: none; }
+  }
+  .service-num {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.4rem;
+    display: flex; justify-content: space-between;
+  }
+  .service-num .dot { color: var(--ink-muted); }
+  .service-title {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: clamp(26px, 2.6vw, 38px);
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .service-body {
+    font-family: var(--f-body);
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: var(--ink-dim);
+    margin-bottom: 1.6rem;
+  }
+  .service-partner {
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--ink-muted);
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .service-partner b { color: var(--ink-dim); font-style: normal; font-weight: 500; }
+
+  .services-closer {
+    margin-top: 3rem;
+    font-family: var(--f-disp);
+    font-style: italic;
+    font-size: clamp(18px, 2.1vw, 26px);
+    color: var(--ink-dim);
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
+  .services-closer::before, .services-closer::after { content: '—'; color: var(--red); margin: 0 0.8rem; }
+
+  /* ── FNA NOTICE ── */
+  .notice {
+    border: 2.5px solid var(--ink);
+    position: relative;
+  }
+  .notice-band {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 11px 24px;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-align: center;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .notice-band .r { color: var(--red); font-weight: 600; }
+  .notice-inner {
+    padding: 56px 52px 60px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3.5rem;
+  }
+  @media (max-width: 900px) {
+    .notice-inner { grid-template-columns: 1fr; gap: 2.2rem; padding: 36px 26px 44px; }
+  }
+
+  .notice-headline {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: clamp(36px, 5.2vw, 68px);
+    line-height: 0.98;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 1.3rem;
+    letter-spacing: -0.015em;
+  }
+  .notice-headline .red { color: var(--red); font-style: italic; font-weight: 400; text-transform: none; }
+  .notice-headline .italic { font-style: italic; font-weight: 400; }
+  .notice-body {
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.78;
+    color: var(--ink-dim);
+    margin-bottom: 1.8rem;
+  }
+  .notice-body strong { color: var(--ink); }
+
+  .notice-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 14px 26px;
+    background: var(--red);
+    color: var(--ink);
+    font-family: var(--f-disp);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+    transition: background 0.25s, transform 0.25s var(--ease);
+    border: 1.5px solid var(--red);
+  }
+  .notice-cta svg { width: 18px; height: 18px; }
+  .notice-cta:hover { background: var(--red-bright); border-color: var(--red-bright); }
+
+  .notice-sub {
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--ink-muted);
+  }
+
+  .notice-list {
+    border-left: 1px solid var(--rule-mid);
+    padding-left: 2.4rem;
+  }
+  @media (max-width: 900px) {
+    .notice-list { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 2rem; }
+  }
+  .notice-list-head {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.4rem;
+    display: flex; justify-content: space-between;
+  }
+  .notice-list ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .notice-list li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 0.8rem;
+    font-family: var(--f-body);
+    font-size: 15.5px;
+    color: var(--ink);
+    padding-bottom: 0.8rem;
+    border-bottom: 1px dotted var(--rule-mid);
+  }
+  .notice-list li:last-child { border-bottom: none; }
+  .notice-list li .n {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 0.15em;
+    padding-top: 0.25rem;
+  }
+  .notice-foot {
+    margin-top: 1.3rem;
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-muted);
+  }
+
+  /* ── ABOUT / COLUMNIST ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 3.6rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 2.2rem; } }
+
+  .about-photo {
+    aspect-ratio: 4 / 5;
+    background: var(--paper-2);
+    overflow: hidden;
+    border: 1px solid var(--rule-mid);
+    position: relative;
+  }
+  .about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.2) brightness(0.9) sepia(0.12);
+    mix-blend-mode: lighten;
+  }
+  .about-photo::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at center, rgba(236,228,211,0.32) 0.7px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    opacity: 0.65;
+  }
+  .about-photo-cap {
+    margin-top: 0.8rem;
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    display: flex; justify-content: space-between;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+    gap: 1rem;
+  }
+  .about-photo-cap b { color: var(--ink-dim); font-style: normal; font-weight: 500; }
+
+  .about-body {
+    font-family: var(--f-body);
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--ink-dim);
+  }
+  .about-body p { margin-bottom: 1.3rem; }
+  .about-body p:first-of-type::first-letter {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: 4.8em;
+    line-height: 0.85;
+    float: left;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--red);
+  }
+  .about-body strong { color: var(--ink); }
+
+  .about-quote {
+    margin: 2.5rem 0 2rem;
+    padding: 2.2rem 0;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    text-align: center;
+  }
+  .about-quote-text {
+    font-family: var(--f-disp);
+    font-style: italic;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.38;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+  }
+  .about-signature {
+    width: 150px;
+    margin: 0 auto;
+    filter: invert(1) brightness(1.1) contrast(1.2);
+    opacity: 0.9;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+  }
+  .badges span {
+    padding: 0.45rem 1.1rem 0.45rem 0;
+    margin-right: 1.1rem;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    border-right: 1px solid var(--rule);
+  }
+  .badges span:last-child { border-right: none; margin-right: 0; }
+
+  /* ── LETTERS TO THE EDITOR ── */
+  .letters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.6rem;
+  }
+  @media (max-width: 900px) { .letters-grid { grid-template-columns: 1fr; } }
+
+  .letter {
+    position: relative;
+    padding-top: 1.6rem;
+    border-top: 2.5px solid var(--ink);
+  }
+  .letter-meta {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.1rem;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .letter-meta .status {
+    color: var(--ink-muted);
+    font-style: italic;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    font-family: var(--f-small);
+    font-size: 0.9rem;
+  }
+  .letter-text {
+    font-family: var(--f-disp);
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.58;
+    color: var(--ink-dim);
+    margin-bottom: 1.3rem;
+  }
+  .letter-attr {
+    font-family: var(--f-small);
+    font-size: 1rem;
+    color: var(--ink);
+    border-top: 1px dotted var(--rule-mid);
+    padding-top: 0.8rem;
+    font-weight: 500;
+  }
+  .letter-attr .role {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 0.2rem;
+    font-weight: 400;
+  }
+
+  /* ── BACK PAGE ── */
+  .backpage {
+    text-align: center;
+    padding: 110px 0 100px;
+  }
+  .backpage-rules {
+    display: flex; justify-content: center; gap: 5px; margin-bottom: 2.5rem;
+  }
+  .backpage-rules span {
+    display: block; height: 3px; background: var(--ink); width: 120px;
+  }
+  .backpage-rules span.red { background: var(--red); }
+
+  .backpage-label {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.1rem;
+  }
+  .backpage-title {
+    font-family: var(--f-disp);
+    font-weight: 900;
+    font-size: clamp(42px, 6.4vw, 92px);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 1.6rem;
+    letter-spacing: -0.015em;
+  }
+  .backpage-title .italic { font-style: italic; font-weight: 400; }
+  .backpage-title .red { color: var(--red); font-style: italic; font-weight: 400; text-transform: none; }
+  .backpage-deck {
+    font-family: var(--f-disp);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--ink-dim);
+    max-width: 50ch;
+    margin: 0 auto 2.8rem;
+    line-height: 1.42;
+  }
+
+  .backpage-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 20px 36px;
+    background: var(--red);
+    color: var(--ink);
+    font-family: var(--f-disp);
+    font-weight: 700;
+    font-size: 1.08rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    transition: background 0.25s, transform 0.25s var(--ease);
+    border: 1.5px solid var(--red);
+  }
+  .backpage-cta:hover { background: var(--red-bright); border-color: var(--red-bright); }
+  .backpage-cta svg { width: 20px; height: 20px; }
+
+  .backpage-fine {
+    margin-top: 2rem;
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+  .backpage-fine a { color: var(--ink-dim); border-bottom: 1px dotted var(--ink-muted); transition: color 0.2s, border-color 0.2s; }
+  .backpage-fine a:hover { color: var(--red); border-color: var(--red); }
+
+  /* ── COLOPHON / FOOTER ── */
+  .colophon {
+    padding: 68px 0 44px;
+    border-top: 3px double var(--ink);
+  }
+  .colophon-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 2.8rem;
+    margin-bottom: 2.2rem;
+  }
+  @media (max-width: 900px) { .colophon-grid { grid-template-columns: 1fr 1fr; } .colophon-sig { display: none; } }
+  @media (max-width: 560px) { .colophon-grid { grid-template-columns: 1fr; } }
+
+  .colophon-head {
+    font-family: var(--f-disp);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .colophon-col {
+    font-family: var(--f-body);
+    font-size: 14px;
+    color: var(--ink-dim);
+    line-height: 1.75;
+  }
+  .colophon-col a {
+    border-bottom: 1px dotted transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .colophon-col a:hover { color: var(--red); border-color: var(--red); }
+  .colophon-col ul { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .colophon-brand {
+    font-family: var(--f-black);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  .colophon-tagline {
+    font-family: var(--f-small);
+    font-style: italic;
+    font-size: 1.12rem;
+    color: var(--ink-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .socials-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  .socials-row a {
+    width: 40px; height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--rule-mid);
+    color: var(--ink-dim);
+    transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.25s var(--ease);
+  }
+  .socials-row a:hover {
+    color: var(--ink); border-color: var(--red); background: var(--red); transform: translateY(-2px);
+  }
+  .socials-row svg { width: 16px; height: 16px; }
+
+  .colophon-sig {
+    width: 180px;
+    height: auto;
+    opacity: 0.75;
+    filter: invert(1) brightness(1.1) contrast(1.2);
+    align-self: end;
+  }
+
+  .colophon-bottom {
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .colophon-bottom a { color: var(--ink-dim); transition: color 0.2s; }
+  .colophon-bottom a:hover { color: var(--red); }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+    .stoppress-track { animation: none; }
+    .cursor { display: none; }
+    body { cursor: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- TOP STRIP -->
+  <div class="topstrip" id="topstrip">
+    <div class="topstrip-inner">
+      <div><span class="r">●</span> Live · JHB <b id="clock">--:--</b></div>
+      <div class="topstrip-hide">The Evening · Vol. I · No. 001 · <span id="today">22 April 2026</span></div>
+      <a href="https://wa.me/27748693296" class="topstrip-cta">Free Consult · WA 074 869 3296 →</a>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+
+      <!-- MASTHEAD -->
+      <header class="masthead">
+        <div class="masthead-genre">Established MMXXVI · Johannesburg · An Independent Financial Broadsheet</div>
+        <h1 class="nameplate">Human First Finance</h1>
+        <div class="masthead-partner"><span>A Publication of K. Kistain</span><span class="x">×</span><span>CloudRevolution</span></div>
+
+        <div class="masthead-meta">
+          <span><span class="k">Vol.</span> I</span>
+          <span class="dot">●</span>
+          <span><span class="k">No.</span> 001</span>
+          <span class="dot">●</span>
+          <span><span class="k">Ed.</span> Evening</span>
+          <span class="dot">●</span>
+          <span id="today-2">22 April 2026</span>
+          <span class="dot">●</span>
+          <span>Johannesburg · 26.2041° S / 28.0473° E</span>
+          <span class="dot">●</span>
+          <span>Liberty FSP · FAIS</span>
+          <span class="dot">●</span>
+          <span class="hl">Free Consultation Inside</span>
+        </div>
+      </header>
+
+      <div class="leadstrip">
+        <b>For the founders.</b> For the side hustlers. For the builders. — A financial advisor who actually understands what you're doing.
+      </div>
+
+      <!-- FRONT PAGE · LEAD STORY -->
+      <section class="front">
+        <div class="front-grid">
+
+          <article>
+            <div class="front-eyebrow">Front Page · Lead Story</div>
+            <h2 class="lead-headline">Finance That Starts <span class="red">With You.</span></h2>
+            <p class="lead-deck">A South African financial advisory for the small business owners, side hustlers, and founders who are building something real — and need an advisor who understands that.</p>
+
+            <div class="lead-byline">
+              <span><span class="r">By</span> <b>K. Kistain</b> · Financial Advisor</span>
+              <span>Johannesburg — <span id="today-3">22 April 2026</span></span>
+            </div>
+
+            <div class="lead-body">
+              <p>Most South Africans meet their financial advisor the same way: a referral, a coffee, and a product pitch by the bottom of the second page. The numbers get glossed over. The questions about the <strong>actual business</strong> — what it costs to run, where it's heading, what's at risk — never come up.</p>
+              <p>Human First Finance exists to do the opposite. Thirty minutes. No products. No pressure. No glossy PDFs. We look at where you actually are — your income, your structure, your gaps — and build from there.</p>
+              <p>The partnership with CloudRevolution means you don't leave the room with a financial plan that doesn't know your brand. Or a website that doesn't know your numbers. <strong>One conversation. One team. One direction.</strong></p>
+            </div>
+          </article>
+
+          <aside class="front-aside">
+            <div>
+              <div class="aside-photo">
+                <img src="assets/keane.jpg" alt="Keane Kistain, Human First Finance">
+              </div>
+              <div class="aside-caption"><b>K. Kistain · Johannesburg.</b> <em>"Listen first. Advise second."</em></div>
+            </div>
+
+            <div class="inside">
+              <div class="inside-head"><span>Inside This Issue</span><span>A1–B4</span></div>
+              <ul>
+                <li><span class="dot">●</span><a href="#gap">The Gap — Finance &amp; Business</a><span class="pg">A2</span></li>
+                <li><span class="dot">●</span><a href="#services">Everything Under One Roof</a><span class="pg">A3</span></li>
+                <li><span class="dot">●</span><a href="#fna">Free Consultation — Notice</a><span class="pg">A4</span></li>
+                <li><span class="dot">●</span><a href="#about">The Columnist · K. Kistain</a><span class="pg">B1</span></li>
+                <li><span class="dot">●</span><a href="#letters">Letters to the Editor</a><span class="pg">B3</span></li>
+                <li><span class="dot">●</span><a href="#contact">Back Page · Personal Notice</a><span class="pg">B4</span></li>
+              </ul>
+            </div>
+
+            <div class="classified-box">
+              <div class="classified-label">· WhatsApp Direct ·</div>
+              <div class="classified-title">Start the Conversation.</div>
+              <div class="classified-body">Thirty minutes. No cost. No obligation. Just clarity on where you stand.</div>
+              <a href="https://wa.me/27748693296" class="classified-num" data-mag>074 869 3296 →</a>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- SECTION A · THE GAP -->
+      <section class="section" id="gap">
+        <div class="section-runhead"><span>Human First Finance · Section A · The Gap</span><span class="folio">A2</span></div>
+
+        <div class="sec-intro">
+          <div>
+            <div class="section-label">A Feature Investigation</div>
+            <h2 class="section-headline">The Gap Between <span class="italic">Finance,</span> <span class="red">Brand,</span> and Business.</h2>
+          </div>
+          <p class="section-deck">Most South African business owners pay three people who never speak to each other. A financial advisor who has never seen the website. A web agency that has never seen the balance sheet. A social manager who has never met either. This is the cost of that.</p>
+        </div>
+
+        <div class="gap-articles">
+          <article class="gap-article">
+            <div class="gap-folio">Ref · The Gap / 01</div>
+            <h3 class="gap-headline">Your web guy doesn't know your <span class="red">cash flow.</span></h3>
+            <p class="gap-body">He builds the site. He doesn't know what it costs to run. He doesn't know what needs to come back in to justify the spend. He builds in isolation — and the numbers don't follow.</p>
+          </article>
+
+          <article class="gap-article">
+            <div class="gap-folio">Ref · The Gap / 02</div>
+            <h3 class="gap-headline">Your social person doesn't know your <span class="red">goals.</span></h3>
+            <p class="gap-body">She posts what's trending. She doesn't know where you're trying to be in five years — or the specific kind of client you're trying to reach. Output without direction is just noise.</p>
+          </article>
+
+          <article class="gap-article">
+            <div class="gap-folio">Ref · The Gap / 03</div>
+            <h3 class="gap-headline">Your financial advisor has never seen your <span class="red">website.</span></h3>
+            <p class="gap-body">He writes the plan. He doesn't know how your business actually shows up in the world. He doesn't know the brand story, the platforms, the positioning. The plan is theoretical.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- BIG PULL QUOTE SPREAD -->
+      <section class="spread">
+        <div class="spread-mark reveal">“</div>
+        <div class="spread-text reveal">That's not a team.<br><span class="red">That's fragmentation.</span></div>
+        <div class="spread-attr reveal"><b>— And it costs you.</b> Every single month.</div>
+      </section>
+
+      <!-- STOP PRESS TICKER -->
+      <div class="stoppress" aria-hidden="true">
+        <div class="stoppress-label">Stop Press</div>
+        <div class="stoppress-track">
+          <span class="stoppress-item">Listen first. Advise second.</span>
+          <span class="stoppress-item">Behind every plan is a human story.</span>
+          <span class="stoppress-item">Clarity — not PDFs.</span>
+          <span class="stoppress-item">Free FNA · 30 minutes · No obligation.</span>
+          <span class="stoppress-item">One conversation. One team. One direction.</span>
+          <span class="stoppress-item">No products. No pressure. No pitch.</span>
+          <span class="stoppress-item">Listen first. Advise second.</span>
+          <span class="stoppress-item">Behind every plan is a human story.</span>
+          <span class="stoppress-item">Clarity — not PDFs.</span>
+          <span class="stoppress-item">Free FNA · 30 minutes · No obligation.</span>
+          <span class="stoppress-item">One conversation. One team. One direction.</span>
+          <span class="stoppress-item">No products. No pressure. No pitch.</span>
+        </div>
+      </div>
+
+      <!-- SECTION A · BUSINESS / SERVICES -->
+      <section class="section" id="services">
+        <div class="section-runhead"><span>Human First Finance · Section A · Business</span><span class="folio">A3</span></div>
+
+        <div class="sec-intro">
+          <div>
+            <div class="section-label">Our Departments</div>
+            <h2 class="section-headline">Everything under <span class="italic">one</span> <span class="red">roof.</span></h2>
+          </div>
+          <p class="section-deck">Financial advice, brand, web, and social — built together. Not three agencies, not three invoices, not three different ideas of what your business is. One picture, end to end.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service">
+            <div class="service-num"><span>Service / 01</span><span class="dot">●</span></div>
+            <h3 class="service-title">Financial Advisory.</h3>
+            <p class="service-body">Income protection. Retirement planning. Tax structure. Wills. A complete financial plan built around your actual life — not a generic template pulled from a policy binder.</p>
+            <div class="service-partner">By <b>Human First Finance</b></div>
+          </article>
+
+          <article class="service">
+            <div class="service-num"><span>Service / 02</span><span class="dot">●</span></div>
+            <h3 class="service-title">Brand &amp; Web.</h3>
+            <p class="service-body">Logo, email signature, social banners, and a website that works. Built by CloudRevolution. Designed to earn you clients — not design trophies.</p>
+            <div class="service-partner">By <b>CloudRevolution</b></div>
+          </article>
+
+          <article class="service">
+            <div class="service-num"><span>Service / 03</span><span class="dot">●</span></div>
+            <h3 class="service-title">Social Media.</h3>
+            <p class="service-body">Consistent, professional content across your platforms. Graphics, captions, scheduling — handled. You focus on the business. We handle the signal.</p>
+            <div class="service-partner">By <b>CloudRevolution</b></div>
+          </article>
+        </div>
+
+        <div class="services-closer">One conversation. One team. One direction.</div>
+      </section>
+
+      <!-- SECTION A · SPECIAL NOTICE / FNA -->
+      <section class="section" id="fna" style="border-bottom: none">
+        <div class="section-runhead"><span>Human First Finance · Section A · Special Notice</span><span class="folio">A4</span></div>
+
+        <div class="notice">
+          <div class="notice-band">
+            <span class="r">✦ Free Consultation ✦</span>
+            <span>— Thirty Minutes —</span>
+            <span class="r">✦ No Obligation ✦</span>
+          </div>
+          <div class="notice-inner">
+            <div>
+              <div class="section-label">Where we start</div>
+              <h2 class="notice-headline">Begin with a <span class="red">Free</span> <span class="italic">Financial Needs</span> Analysis.</h2>
+              <p class="notice-body">Before anything else, I want to understand your picture. Thirty minutes. We look at where you are — your income, your protection, your structure, your gaps. <strong>What's in place. What's missing. What's urgent and what can wait.</strong></p>
+              <a href="https://wa.me/27748693296" class="notice-cta" data-mag>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.67-2.1-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.25-.6-.5-.52-.67-.52-.17 0-.37-.02-.57-.02-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.12 3.25 5.15 4.55.72.3 1.28.5 1.72.65.72.23 1.37.2 1.9.12.58-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12 2C6.48 2 2 6.48 2 12c0 1.9.52 3.67 1.45 5.2L2 22l4.95-1.3A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                <span>Book the Free FNA</span>
+                <span>→</span>
+              </a>
+              <div class="notice-sub">074 869 3296 · Keane Kistain · Liberty FSP</div>
+            </div>
+
+            <div class="notice-list">
+              <div class="notice-list-head"><span>Covers · Six Areas</span><span>30 Min</span></div>
+              <ul>
+                <li><span class="n">01</span><span>Income &amp; cash flow review</span></li>
+                <li><span class="n">02</span><span>Protection gaps (income, life, disability)</span></li>
+                <li><span class="n">03</span><span>Tax structure assessment</span></li>
+                <li><span class="n">04</span><span>Retirement &amp; savings status</span></li>
+                <li><span class="n">05</span><span>Business structure &amp; risk exposure</span></li>
+                <li><span class="n">06</span><span>Estate &amp; will planning</span></li>
+              </ul>
+              <div class="notice-foot">No cost. No obligation. — Just clarity.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION B · THE COLUMNIST / ABOUT -->
+      <section class="section" id="about">
+        <div class="section-runhead"><span>Human First Finance · Section B · The Columnist</span><span class="folio">B1</span></div>
+
+        <div class="sec-intro">
+          <div>
+            <div class="section-label">Who you're talking to</div>
+            <h2 class="section-headline">Keane <span class="italic">Kistain.</span></h2>
+          </div>
+          <p class="section-deck">Behind every plan is a human story. A Liberty-authorised financial advisor based in Johannesburg, working with the people who are actually building things in South Africa.</p>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <div class="about-photo">
+              <img src="assets/keane.jpg" alt="Keane Kistain">
+            </div>
+            <div class="about-photo-cap"><b>K. Kistain · 2026</b><span>Johannesburg</span></div>
+          </div>
+
+          <div>
+            <div class="about-body">
+              <p>I'm a Liberty-authorised financial advisor based in <strong>Johannesburg</strong>. I work with small business owners, freelancers, and side hustlers across South Africa — people who are building something but don't have the financial structure to protect and scale it.</p>
+              <p>Most of my clients come to me having never had a proper financial conversation. Not because they didn't want one — but because the industry never made it feel relevant to them.</p>
+              <p><strong>That's what Human First Finance exists to fix.</strong></p>
+              <p>I partner with CloudRevolution — a web and brand agency — so that every client gets a complete picture. Not just a financial plan in isolation. A business that looks the part, shows up online, and is built on a foundation that holds.</p>
+            </div>
+
+            <div class="about-quote">
+              <div class="about-quote-text">"Listen first. Advise second.<br>Everything else is just product."</div>
+              <img class="about-signature" src="assets/signature.png" alt="K. Kistain signature">
+            </div>
+
+            <div class="badges">
+              <span>Liberty FSP</span>
+              <span>Johannesburg</span>
+              <span>FAIS Authorised</span>
+              <span>FSP Licensed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION B · LETTERS TO THE EDITOR -->
+      <section class="section" id="letters">
+        <div class="section-runhead"><span>Human First Finance · Section B · Correspondence</span><span class="folio">B3</span></div>
+
+        <div class="sec-intro">
+          <div>
+            <div class="section-label">What clients say</div>
+            <h2 class="section-headline">Letters to <span class="red italic">the Editor.</span></h2>
+          </div>
+          <p class="section-deck">Real letters from real clients land here from month three onward. Until then, this is a placeholder — not marketing copy dressed as a quote. I'd rather show you nothing than show you nonsense.</p>
+        </div>
+
+        <div class="letters-grid">
+          <article class="letter">
+            <div class="letter-meta"><span>Letter / 01</span><span class="status">Reserved</span></div>
+            <p class="letter-text">"— Space reserved for the first client letter, printed verbatim."</p>
+            <div class="letter-attr">Client Name<span class="role">Business Type · Johannesburg</span></div>
+          </article>
+          <article class="letter">
+            <div class="letter-meta"><span>Letter / 02</span><span class="status">Reserved</span></div>
+            <p class="letter-text">"— Space reserved for the second client letter, printed verbatim."</p>
+            <div class="letter-attr">Client Name<span class="role">Business Type · Cape Town</span></div>
+          </article>
+          <article class="letter">
+            <div class="letter-meta"><span>Letter / 03</span><span class="status">Reserved</span></div>
+            <p class="letter-text">"— Space reserved for the third client letter, printed verbatim."</p>
+            <div class="letter-attr">Client Name<span class="role">Business Type · Durban</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BACK PAGE · PERSONAL NOTICE -->
+      <section class="section backpage" id="contact" style="border-bottom: none">
+        <div class="section-runhead" style="text-align: left"><span>Human First Finance · Section B · Personal Notice</span><span class="folio">B4</span></div>
+
+        <div class="backpage-rules">
+          <span></span><span class="red"></span><span></span>
+        </div>
+
+        <div class="backpage-label">— Back Page · Next Step / 001 —</div>
+        <h2 class="backpage-title">Ready to look<br>at the whole <span class="red">picture?</span></h2>
+        <p class="backpage-deck">The first conversation is free. No products. No pressure. Just clarity on where you stand — and what comes next.</p>
+
+        <a href="https://wa.me/27748693296" class="backpage-cta" data-mag>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.67-2.1-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.25-.6-.5-.52-.67-.52-.17 0-.37-.02-.57-.02-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.12 3.25 5.15 4.55.72.3 1.28.5 1.72.65.72.23 1.37.2 1.9.12.58-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12 2C6.48 2 2 6.48 2 12c0 1.9.52 3.67 1.45 5.2L2 22l4.95-1.3A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          <span>WhatsApp Me — 074 869 3296</span>
+        </a>
+
+        <div class="backpage-fine">
+          Keane Kistain · Authorised Financial Advisor<br>
+          Liberty Group South Africa · <a href="mailto:keane.kistain@liblink.co.za">keane.kistain@liblink.co.za</a>
+        </div>
+
+        <div class="backpage-rules" style="margin-top: 3.5rem">
+          <span></span><span></span><span class="red"></span>
+        </div>
+      </section>
+
+      <!-- COLOPHON / FOOTER -->
+      <footer class="colophon">
+        <div class="colophon-grid">
+          <div>
+            <div class="colophon-brand">Human First Finance</div>
+            <div class="colophon-tagline">Finance that begins with you.</div>
+            <div class="colophon-col">A partnership of K. Kistain &amp; CloudRevolution. Published in Johannesburg, South Africa.</div>
+            <div class="socials-row" aria-label="Follow Human First Finance">
+              <a href="https://www.instagram.com/humanfirstfinance/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/humanfirstfinance/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
+                </svg>
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61572078385529" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="colophon-head">Sections</div>
+            <div class="colophon-col">
+              <ul>
+                <li><a href="#gap">A2 · The Gap</a></li>
+                <li><a href="#services">A3 · Departments</a></li>
+                <li><a href="#fna">A4 · Free FNA</a></li>
+                <li><a href="#about">B1 · The Columnist</a></li>
+                <li><a href="#letters">B3 · Letters</a></li>
+                <li><a href="#contact">B4 · Back Page</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <div class="colophon-head">Correspondence</div>
+            <div class="colophon-col">
+              <div><a href="https://wa.me/27748693296">WhatsApp · 074 869 3296</a></div>
+              <div><a href="mailto:keane.kistain@liblink.co.za">keane.kistain@liblink.co.za</a></div>
+              <div style="margin-top:0.8rem">Johannesburg, South Africa</div>
+              <div>26.2041° S / 28.0473° E</div>
+            </div>
+          </div>
+
+          <img class="colophon-sig" src="assets/signature.png" alt="">
+        </div>
+
+        <div class="colophon-bottom">
+          <span>© 2026 K. Kistain · Human First Finance · FSP Licensed · FAIS Authorised</span>
+          <span>Set in Unifraktur, Playfair, Lora &amp; Cormorant</span>
+          <span>— The Evening · Printed Digitally in JHB —</span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      'use strict';
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var coarse = matchMedia('(hover: none), (pointer: coarse)').matches;
+
+      /* ─ CURSOR ─ */
+      if (!reduce && !coarse) {
+        var cursor = document.querySelector('.cursor');
+        if (cursor) {
+          var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty;
+          document.addEventListener('mousemove', function(e){ tx = e.clientX; ty = e.clientY; });
+          document.addEventListener('mouseleave', function(){ cursor.style.opacity = '0'; });
+          document.addEventListener('mouseenter', function(){ cursor.style.opacity = '1'; });
+          (function tick(){
+            x += (tx - x) * 0.28;
+            y += (ty - y) * 0.28;
+            cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+            requestAnimationFrame(tick);
+          })();
+
+          document.querySelectorAll('a, button, [data-mag], .service, .letter, .gap-article, .aside-photo, .about-photo').forEach(function(el){
+            el.addEventListener('mouseenter', function(){ cursor.classList.add('hover'); });
+            el.addEventListener('mouseleave', function(){ cursor.classList.remove('hover'); });
+          });
+
+          document.querySelectorAll('[data-mag]').forEach(function(el){
+            el.addEventListener('mousemove', function(e){
+              var r = el.getBoundingClientRect();
+              var mx = e.clientX - (r.left + r.width / 2);
+              var my = e.clientY - (r.top + r.height / 2);
+              el.style.transform = 'translate(' + (mx * 0.1) + 'px,' + (my * 0.15) + 'px)';
+            });
+            el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+          });
+        }
+      } else {
+        var c = document.querySelector('.cursor');
+        if (c) c.style.display = 'none';
+        document.body.style.cursor = 'auto';
+      }
+
+      /* ─ READING PROGRESS ─ */
+      var bar = document.getElementById('progress');
+      document.addEventListener('scroll', function(){
+        var max = document.documentElement.scrollHeight - innerHeight;
+        var pct = max > 0 ? (scrollY / max) * 100 : 0;
+        if (bar) bar.style.width = pct + '%';
+      }, { passive: true });
+
+      /* ─ CLOCK + DATE (JHB = UTC+2) ─ */
+      var clockEl = document.getElementById('clock');
+      var todayEls = [document.getElementById('today'), document.getElementById('today-2'), document.getElementById('today-3')];
+      var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      function updateClock(){
+        var now = new Date();
+        var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+        var jhb = new Date(utc + 2 * 3600000);
+        var hh = String(jhb.getHours()).padStart(2,'0');
+        var mm = String(jhb.getMinutes()).padStart(2,'0');
+        if (clockEl) clockEl.textContent = hh + ':' + mm;
+        var dateStr = jhb.getDate() + ' ' + months[jhb.getMonth()] + ' ' + jhb.getFullYear();
+        todayEls.forEach(function(el){ if (el) el.textContent = dateStr; });
+      }
+      updateClock();
+      setInterval(updateClock, 20000);
+
+      /* ─ REVEAL ─ */
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+      }
+    })();
+  </script>
+</body>
+</html>

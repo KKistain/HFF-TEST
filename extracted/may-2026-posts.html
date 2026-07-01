@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>HFF — May 2026 Posts (Weeks 2–4)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Bebas+Neue&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --red: #e53935;
+    --red-dark: #1a0505;
+    --teal: #2dd4bf;
+    --white: #ffffff;
+    --w70: rgba(255,255,255,0.70);
+    --w50: rgba(255,255,255,0.50);
+    --w35: rgba(255,255,255,0.35);
+    --w20: rgba(255,255,255,0.20);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0a0a0a; font-family: 'DM Sans', sans-serif; }
+  .stage { display: flex; flex-direction: column; gap: 48px; padding: 32px 32px 120px; }
+  .week-head { color: var(--w50); font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.32em; padding: 24px 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .row { display: flex; flex-wrap: wrap; gap: 32px; }
+  .group { display: flex; flex-direction: column; align-items: flex-start; }
+  .label { color: #9aa3b2; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 10px; font-family: 'DM Sans', sans-serif; }
+  .label .meta { color: #5a6172; }
+
+  /* Frame defaults */
+  .frame {
+    background: var(--bg);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .square-1080 { width: 1080px; height: 1080px; }
+  .portrait-9x16 { width: 1080px; height: 1920px; }
+
+  /* Common atoms */
+  .hff-mark {
+    position: absolute; top: 56px; left: 64px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 18px;
+    color: var(--w35); letter-spacing: 0.32em;
+  }
+  .sig {
+    position: absolute; bottom: 56px; right: 64px;
+    font-family: 'Caveat', cursive; font-weight: 500; font-size: 38px;
+    color: var(--w70); font-style: italic;
+  }
+  .bottom-band {
+    position: absolute; left: 64px; bottom: 56px;
+    font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 400;
+    color: var(--w35); letter-spacing: 0.18em;
+  }
+  .url-tiny {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 28px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--w20); letter-spacing: 0.22em;
+  }
+
+  /* Photo backdrop */
+  .photo {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; filter: grayscale(1) contrast(1.05);
+    z-index: 0;
+  }
+  .photo-vignette {
+    position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(120% 90% at 30% 30%, rgba(8,12,20,0.55), rgba(8,12,20,0.92) 75%);
+  }
+  .grain {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+
+  /* Body content layer */
+  .content {
+    position: absolute; inset: 0; z-index: 3;
+    padding: 140px 96px 140px;
+    display: flex; flex-direction: column;
+  }
+
+  .quote {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 64px;
+    line-height: 1.18;
+    letter-spacing: -0.012em;
+    color: var(--white);
+    text-wrap: pretty;
+    max-width: 880px;
+  }
+  .quote--tight { font-size: 70px; line-height: 1.12; }
+  .quote--small { font-size: 56px; line-height: 1.22; }
+  .red { color: var(--red); }
+  .em-italic { font-style: italic; color: var(--w70); font-weight: 400; }
+
+  .kicker {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.36em; color: var(--w50);
+    margin-bottom: 28px;
+  }
+
+  /* Image-photo placeholder strip (uniform stripe pattern) */
+  .photo-placeholder {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      linear-gradient(rgba(8,12,20,0.86), rgba(8,12,20,0.86)),
+      repeating-linear-gradient(135deg, #2a2f3a 0 22px, #1d2230 22px 44px);
+    filter: grayscale(1);
+  }
+  .photo-placeholder.weak { background:
+      linear-gradient(rgba(8,12,20,0.92), rgba(8,12,20,0.92)),
+      repeating-linear-gradient(135deg, #2a2f3a 0 22px, #1d2230 22px 44px);
+  }
+  .photo-placeholder.subject {
+    background:
+      radial-gradient(60% 70% at 78% 70%, rgba(60,70,90,0.55) 0%, rgba(8,12,20,0.95) 70%),
+      linear-gradient(rgba(8,12,20,0.78), rgba(8,12,20,0.92)),
+      repeating-linear-gradient(135deg, #232734 0 24px, #181c27 24px 48px);
+  }
+  .photo-tag {
+    position: absolute; right: 24px; bottom: 24px; z-index: 1;
+    font-family: 'DM Sans', monospace, sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.18);
+    text-transform: uppercase;
+  }
+
+  /* CTA pill */
+  .cta-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 28px; border: 1.5px solid var(--red);
+    color: var(--white); font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 24px; letter-spacing: 0.04em;
+    background: rgba(229,57,53,0.06);
+  }
+  .cta-pill .dot { width: 8px; height: 8px; background: var(--red); }
+  .cta-strip {
+    display: inline-flex; align-items: center; padding: 18px 28px;
+    background: var(--red); color: white; font-weight: 700;
+    font-family: 'DM Sans', sans-serif; letter-spacing: 0.04em; font-size: 26px;
+  }
+
+  /* HFF × CR co-brand */
+  .cobrand {
+    position: absolute; left: 64px; bottom: 56px;
+    display: flex; align-items: center; gap: 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 16px;
+    color: var(--w50); letter-spacing: 0.22em;
+  }
+  .cobrand .x { color: var(--w35); }
+  .cobrand strong { color: var(--white); font-weight: 600; letter-spacing: 0.22em; }
+
+  /* Comparison card columns */
+  .cmp-grid {
+    display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0;
+    margin-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .cmp-col { padding: 36px 32px; min-height: 380px; }
+  .cmp-col h4 {
+    font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.18em;
+    margin: 0 0 18px; color: var(--white); white-space: nowrap;
+  }
+  .cmp-col.left { background: rgba(229,57,53,0.06); }
+  .cmp-col.right { background: rgba(45,212,191,0.05); }
+  .cmp-col p { font-size: 20px; line-height: 1.4; margin: 10px 0; color: var(--w70); }
+  .cmp-col p::before { content: '→'; color: var(--red); margin-right: 12px; }
+  .cmp-col.right p::before { color: var(--teal); }
+  .cmp-divide { background: rgba(229,57,53,0.3); }
+
+  /* Carousel slide chrome */
+  .swipe {
+    position: absolute; bottom: 56px; right: 64px;
+    font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--w50);
+    letter-spacing: 0.22em; display: flex; align-items: center; gap: 12px;
+  }
+
+  /* Lead magnet */
+  .pill-badge {
+    display: inline-block; background: var(--red); color: white;
+    padding: 8px 18px; font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 18px; letter-spacing: 0.24em;
+  }
+
+  /* Step cards */
+  .step-card {
+    border-left: 2px solid rgba(229,57,53,0.4);
+    padding: 22px 28px 22px 32px;
+    background: rgba(255,255,255,0.025);
+    margin-bottom: 16px;
+    display: grid; grid-template-columns: 88px 1fr; align-items: baseline; gap: 24px;
+  }
+  .step-num { font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 56px; color: var(--red); line-height: 1; }
+  .step-text { font-family: 'DM Sans', sans-serif; font-size: 26px; line-height: 1.35; color: var(--white); }
+
+  /* Headline mega for stat */
+  .stat-hero {
+    font-family: 'Bebas Neue', 'DM Sans', sans-serif;
+    color: var(--red);
+    font-size: 220px;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+  }
+  .stat-hero.smaller { font-size: 200px; }
+
+  /* Three-icon row */
+  .icon-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 56px; margin-bottom: 56px; }
+  .icon-cell { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 28px 12px; }
+  .icon-cell svg { width: 64px; height: 64px; }
+  .icon-cell .name { font-family: 'DM Sans', sans-serif; font-size: 20px; letter-spacing: 0.04em; color: var(--w70); text-align: center; }
+  .x-mark {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-family: 'DM Sans', sans-serif; font-size: 28px; color: var(--red);
+    width: 24px; text-align: center;
+  }
+
+  /* Vertical headline list (week 4 conversion) */
+  .vstack {
+    display: flex; flex-direction: column; gap: 8px;
+    border-left: 3px solid var(--red);
+    padding: 8px 0 8px 36px;
+    margin: 8px 0 40px;
+  }
+  .vstack > div {
+    font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 90px; line-height: 0.96;
+    letter-spacing: 0.01em; color: var(--white);
+  }
+
+  /* Bullets with dot */
+  .bullet-list { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+  .bullet { display: flex; align-items: center; gap: 18px; font-family: 'DM Sans', sans-serif; font-size: 24px; color: var(--w70); }
+  .bullet .d { width: 10px; height: 10px; flex: none; }
+
+  /* Reel portrait big text */
+  .reel-headline {
+    font-family: 'Bebas Neue', 'DM Sans', sans-serif;
+    font-size: 160px; line-height: 0.96; text-align: center;
+    color: var(--white); letter-spacing: 0;
+  }
+  .reel-sub {
+    font-family: 'DM Sans', sans-serif; font-size: 44px; text-align: center;
+    color: var(--w70); margin-top: 64px; font-weight: 500;
+  }
+
+  /* Big background ghost word for Tue 26 */
+  .ghost-word {
+    position: absolute; left: -40px; bottom: 80px; z-index: 1;
+    font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; color: var(--red-dark);
+    font-size: 360px; line-height: 0.86; letter-spacing: -0.01em;
+    pointer-events: none; user-select: none;
+  }
+
+  /* HUD bar at top */
+  .hud {
+    position: fixed; bottom: 16px; right: 16px; display: flex; gap: 8px; z-index: 100;
+    background: rgba(0,0,0,0.6); padding: 10px; backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hud button {
+    padding: 12px 18px; background: var(--red); color: white; border: none;
+    font-family: 'DM Sans', sans-serif; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; font-size: 13px; cursor: pointer;
+  }
+  .hud button.alt { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+  .hud .status { color: var(--w70); font-family: 'DM Sans', sans-serif; font-size: 13px; align-self: center; padding: 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ────────── WEEK 2 ────────── -->
+  <div class="week-head">WEEK 2 · 11 – 15 MAY</div>
+
+  <!-- 01 · Mon 11 · LinkedIn ───────────────────────── Perspective -->
+  <div class="group">
+    <div id="p01" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder weak"></div>
+      <div class="photo-tag">B&amp;W · OFFICE / FRAGMENTED · 15%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="quote quote--tight">
+          They're all working in silos.<br>
+          And you're the one paying for the <span class="red">gaps.</span>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">01 · MON 11 MAY · LINKEDIN <span class="meta">— hff-2026-05-11-li-silos.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 02 · Mon 11 · Instagram (repurpose w/ band) ──── Quote -->
+  <div class="group">
+    <div id="p02" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder weak"></div>
+      <div class="photo-tag">B&amp;W · OFFICE / FRAGMENTED · 15%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center; padding-bottom: 200px;">
+        <div class="quote" style="font-size: 76px; line-height: 1.12;">
+          Three people.<br>
+          Zero coordination.<br>
+          You pay for the <span class="red">gaps.</span>
+        </div>
+      </div>
+      <div class="sig" style="bottom: 120px;">— K.Kistain</div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-size: 18px; letter-spacing: 0.22em; color: var(--w50);">
+        HFF · humanfirstfinance.co.za
+      </div>
+    </div>
+    <div class="label">02 · MON 11 MAY · INSTAGRAM <span class="meta">— hff-2026-05-11-ig-silos.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 03 · Tue 12 · LinkedIn ─────────────────────── Identification -->
+  <div class="group">
+    <div id="p03" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder subject"></div>
+      <div class="photo-tag">B&amp;W · ENTREPRENEUR · 15%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="quote quote--tight" style="max-width: 920px;">
+          Your business is growing.<br>
+          Your financial structure probably isn't <span class="red">keeping up.</span>
+        </div>
+        <div style="margin-top: 56px;">
+          <div class="cta-pill"><span class="dot"></span>WhatsApp · 074 869 3296</div>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">03 · TUE 12 MAY · LINKEDIN <span class="meta">— hff-2026-05-12-li-keeping-up.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 04 · Wed 13 · LinkedIn ──────────────────────── Sole Prop vs Pty Ltd -->
+  <div class="group">
+    <div id="p04" class="frame square-1080" data-bg="#080c14">
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: flex-start; padding-top: 130px;">
+        <div class="kicker">EDUCATION</div>
+        <div style="font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 78px; line-height: 1; letter-spacing: 0.04em;">
+          SOLE PROP <span class="red">vs</span> PTY LTD
+        </div>
+        <div class="cmp-grid">
+          <div class="cmp-col left">
+            <h4>SOLE PROPRIETOR</h4>
+            <p>Simple. Cheap to start.</p>
+            <p>You and the business are the same legally.</p>
+            <p>Personal assets at risk.</p>
+          </div>
+          <div class="cmp-divide"></div>
+          <div class="cmp-col right">
+            <h4>PTY LTD</h4>
+            <p>Separate legal entity.</p>
+            <p>Personal assets protected.</p>
+            <p>More admin. More compliance.</p>
+          </div>
+        </div>
+        <div class="em-italic" style="margin-top: 32px; font-size: 24px; max-width: 700px;">
+          Neither is wrong. <span style="color:var(--white);">Which one matches your risk level?</span>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">04 · WED 13 MAY · LINKEDIN <span class="meta">— hff-2026-05-13-li-sole-vs-pty.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 05 · Thu 14 · Carousel SLIDE 1 -->
+  <div class="group">
+    <div id="p05" class="frame square-1080" data-bg="#080c14">
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center; padding-top: 120px; padding-bottom: 160px;">
+        <div style="font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 110px; line-height: 0.94; letter-spacing: 0.01em;">
+          3 PEOPLE.<br>
+          ZERO COORDINATION.
+        </div>
+
+        <div class="icon-row" style="position: relative;">
+          <!-- crossed-out lines -->
+          <div style="position: absolute; left: 16%; right: 16%; top: 50%; transform: translateY(-50%); height: 2px; background: var(--w20); z-index: 0;"></div>
+          <div class="x-mark" style="left: calc(33.3% - 12px);">×</div>
+          <div class="x-mark" style="left: calc(66.6% - 12px);">×</div>
+
+          <div class="icon-cell" style="position: relative; z-index: 1; background: #080c14;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h5a2 2 0 010 4H9.5a2 2 0 000 4H15"/></svg>
+            <div class="name">Accountant / FA</div>
+          </div>
+          <div class="icon-cell" style="position: relative; z-index: 1; background: #080c14;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M9 21h6M12 17v4"/></svg>
+            <div class="name">Web Developer</div>
+          </div>
+          <div class="icon-cell" style="position: relative; z-index: 1; background: #080c14;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><rect x="7" y="2" width="10" height="20" rx="1.5"/><circle cx="12" cy="18" r="0.8" fill="white"/></svg>
+            <div class="name">Social Media</div>
+          </div>
+        </div>
+
+        <div class="quote" style="font-size: 32px; line-height: 1.4; color: var(--w70); max-width: 860px;">
+          None of them talk to each other.<br>
+          You're the one paying for the <span class="red" style="color:var(--red);">gaps.</span>
+        </div>
+      </div>
+      <div class="cobrand"><strong>HFF</strong><span class="x">×</span><strong>CR</strong></div>
+      <div class="swipe">SWIPE <span style="font-size: 20px;">→</span></div>
+    </div>
+    <div class="label">05 · THU 14 MAY · CAROUSEL 1/3 <span class="meta">— hff-2026-05-14-li-3people.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 06 · Thu 14 · Carousel SLIDE 2 -->
+  <div class="group">
+    <div id="p06" class="frame square-1080" data-bg="#080c14">
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center; padding-top: 120px; padding-bottom: 160px;">
+        <div style="font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 110px; line-height: 0.94; letter-spacing: 0.01em;">
+          ONE TEAM.<br>
+          ONE DIRECTION.
+        </div>
+
+        <div style="position: relative; height: 280px; margin: 40px 0 36px;">
+          <!-- centre node -->
+          <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 168px; height: 168px; border: 2px solid var(--red); background: #080c14; display: flex; align-items: center; justify-content: center; z-index: 2;">
+            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 38px; letter-spacing: 0.12em; color: white; text-align: center; line-height: 1;">HFF<br><span style="color: var(--red); font-size: 24px;">×</span><br>CR</div>
+          </div>
+          <!-- connector lines -->
+          <svg viewBox="0 0 880 280" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;">
+            <line x1="80" y1="60" x2="440" y2="140" stroke="#e53935" stroke-width="2"/>
+            <line x1="440" y1="140" x2="800" y2="60" stroke="#e53935" stroke-width="2"/>
+            <line x1="440" y1="220" x2="440" y2="140" stroke="#e53935" stroke-width="2"/>
+          </svg>
+          <!-- node icons -->
+          <div style="position: absolute; left: 40px; top: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 3;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h5a2 2 0 010 4H9.5a2 2 0 000 4H15"/></svg>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--w70);">Finance</div>
+          </div>
+          <div style="position: absolute; right: 40px; top: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 3;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M9 21h6M12 17v4"/></svg>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--w70);">Web</div>
+          </div>
+          <div style="position: absolute; left: 50%; transform: translateX(-50%); bottom: -10px; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 3;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><rect x="7" y="2" width="10" height="20" rx="1.5"/><circle cx="12" cy="18" r="0.8" fill="white"/></svg>
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--w70);">Social</div>
+          </div>
+        </div>
+
+        <div class="quote" style="font-size: 30px; line-height: 1.45; color: var(--w70); max-width: 880px;">
+          Financial advice. Brand and web. Social media.<br>
+          One conversation. One <span class="red">monthly cost.</span>
+        </div>
+      </div>
+      <div class="cobrand"><strong>HFF</strong><span class="x">×</span><strong>CR</strong></div>
+      <div class="swipe">SWIPE <span style="font-size: 20px;">→</span></div>
+    </div>
+    <div class="label">06 · THU 14 MAY · CAROUSEL 2/3 <span class="meta">— hff-2026-05-14-li-oneteam.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 07 · Thu 14 · Carousel SLIDE 3 -->
+  <div class="group">
+    <div id="p07" class="frame square-1080" data-bg="#080c14">
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center; align-items: flex-start;">
+        <div style="font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 92px; line-height: 0.96; letter-spacing: 0.01em; max-width: 880px;">
+          READY TO SEE<br>
+          THE WHOLE <span class="red">PICTURE?</span>
+        </div>
+        <div class="quote" style="font-size: 36px; line-height: 1.4; color: var(--w70); max-width: 800px; margin-top: 56px;">
+          Start with a <span style="color: white;">free digital audit.</span><br>
+          No cost. No obligation. Just clarity.
+        </div>
+        <div style="margin-top: 64px; border: 2px solid var(--red); padding: 28px 36px; display: inline-flex; align-items: center; gap: 20px;">
+          <div style="width: 10px; height: 10px; background: var(--red);"></div>
+          <div style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 0.04em; color: white;">WhatsApp 074 869 3296</div>
+        </div>
+      </div>
+      <div style="position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); font-family: 'Caveat', cursive; font-style: italic; font-size: 32px; color: var(--w70);">
+        — K.Kistain · <span style="font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 16px; letter-spacing: 0.18em; color: var(--w50);">humanfirstfinance.co.za</span>
+      </div>
+    </div>
+    <div class="label">07 · THU 14 MAY · CAROUSEL 3/3 <span class="meta">— hff-2026-05-14-li-cta.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 08 · Thu 14 · Reel thumbnail (9:16) -->
+  <div class="group">
+    <div id="p08" class="frame portrait-9x16" data-bg="#080c14">
+      <div class="grain"></div>
+      <div style="position: absolute; top: 80px; left: 0; right: 0; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 22px; letter-spacing: 0.32em; color: var(--w35);">HFF</div>
+      <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 80px;">
+        <div class="reel-headline" style="font-size: 180px;">
+          3 PEOPLE.<br>
+          <span class="red">ZERO</span><br>
+          COORDINATION.
+        </div>
+        <div class="reel-sub">One team. <span style="color: white; font-weight: 600;">See how.</span></div>
+      </div>
+      <div style="position: absolute; left: 50%; bottom: 90px; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; font-family: 'DM Sans', sans-serif; font-size: 22px; letter-spacing: 0.28em; color: var(--w50);">
+        <strong style="color: white; font-weight: 700;">HFF</strong><span style="color: var(--red);">×</span><strong style="color: white; font-weight: 700;">CR</strong>
+      </div>
+    </div>
+    <div class="label">08 · THU 14 MAY · REEL THUMBNAIL <span class="meta">— hff-2026-05-14-ig-reel-thumb.png · 1080×1920</span></div>
+  </div>
+
+  <!-- 09 · Fri 15 · LinkedIn ───────────────────────── Human / Emotional -->
+  <div class="group">
+    <div id="p09" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder subject"></div>
+      <div class="photo-tag">B&amp;W · CONVERSATION · 10%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="quote quote--small" style="max-width: 920px;">
+          I didn't get into financial advice to sell policies.<br><br>
+          There's a <span class="red">difference</span> between<br>
+          <span class="em-italic">'what product do you need?'</span><br>
+          and<br>
+          <span class="em-italic">'what does your life look like if something goes wrong?'</span>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">09 · FRI 15 MAY · LINKEDIN <span class="meta">— hff-2026-05-15-li-difference.png · 1080×1080</span></div>
+  </div>
+
+
+  <!-- ────────── WEEK 3 ────────── -->
+  <div class="week-head">WEEK 3 · 18 – 22 MAY</div>
+
+  <!-- 10 · Mon 18 · LinkedIn ───────────────────────── Perspective -->
+  <div class="group">
+    <div id="p10" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder subject"></div>
+      <div class="photo-tag">B&amp;W · DESK / TIRED · 15%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="quote quote--tight" style="max-width: 900px;">
+          Most people think they'll sort out their finances when they earn more.<br><br>
+          That day <span class="red">never comes.</span>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">10 · MON 18 MAY · LINKEDIN <span class="meta">— hff-2026-05-18-li-never-comes.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 11 · Tue 19 · LinkedIn — Lead Magnet -->
+  <div class="group">
+    <div id="p11" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder weak"></div>
+      <div class="photo-tag">B&amp;W · HUSTLE · 15%</div>
+      <!-- subtle PDF document hint -->
+      <div style="position: absolute; right: -60px; bottom: -60px; width: 380px; height: 480px; background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0)); transform: rotate(8deg); border: 1px solid rgba(255,255,255,0.08); z-index: 1;"></div>
+      <div style="position: absolute; right: -100px; bottom: -90px; width: 380px; height: 480px; background: linear-gradient(160deg, rgba(255,255,255,0.025), rgba(255,255,255,0)); transform: rotate(14deg); border: 1px solid rgba(255,255,255,0.05); z-index: 0;"></div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="padding-top: 130px;">
+        <div class="pill-badge">FREE GUIDE</div>
+        <div style="font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: 0.01em; margin-top: 36px;">
+          5 FINANCIAL STRUCTURES<br>
+          EVERY SA SIDE HUSTLER<br>
+          NEEDS BEFORE THEY <span class="red">SCALE</span>
+        </div>
+        <div class="bullet-list" style="margin-top: 40px;">
+          <div class="bullet"><span style="color: var(--red); font-weight: 700; font-size: 28px;">→</span> The right business structure</div>
+          <div class="bullet"><span style="color: var(--red); font-weight: 700; font-size: 28px;">→</span> Provisional tax basics</div>
+          <div class="bullet"><span style="color: var(--red); font-weight: 700; font-size: 28px;">→</span> Separating personal and business money</div>
+          <div class="bullet"><span style="color: var(--red); font-weight: 700; font-size: 28px;">→</span> Emergency fund framework</div>
+          <div class="bullet"><span style="color: var(--red); font-weight: 700; font-size: 28px;">→</span> Your first protection step</div>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">11 · TUE 19 MAY · LINKEDIN <span class="meta">— hff-2026-05-19-li-leadmagnet.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 12 · Tue 19 · Instagram — Lead Magnet (mobile, WhatsApp) -->
+  <div class="group">
+    <div id="p12" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder weak"></div>
+      <div class="photo-tag">B&amp;W · HUSTLE · 15%</div>
+      <div style="position: absolute; right: -60px; bottom: -60px; width: 380px; height: 480px; background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0)); transform: rotate(8deg); border: 1px solid rgba(255,255,255,0.08); z-index: 1;"></div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="padding-top: 130px; padding-bottom: 200px;">
+        <div style="display: inline-block; background: var(--red); color: white; padding: 12px 24px; font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.16em;">FREE GUIDE</div>
+        <div style="font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 70px; line-height: 1.02; letter-spacing: 0.01em; margin-top: 36px;">
+          5 FINANCIAL STRUCTURES<br>
+          EVERY SA SIDE HUSTLER<br>
+          NEEDS BEFORE THEY <span class="red">SCALE</span>
+        </div>
+        <div style="margin-top: 40px;">
+          <div class="cta-pill" style="background: var(--red); border-color: var(--red);"><span class="dot" style="background: white;"></span>WhatsApp 074 869 3296 to get your copy</div>
+        </div>
+      </div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-size: 18px; letter-spacing: 0.22em; color: var(--w50);">
+        HFF · humanfirstfinance.co.za
+      </div>
+    </div>
+    <div class="label">12 · TUE 19 MAY · INSTAGRAM <span class="meta">— hff-2026-05-19-ig-leadmagnet.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 13 · Wed 20 · Stat — R430,000 RA cap -->
+  <div class="group">
+    <div id="p13" class="frame square-1080" data-bg="#080c14">
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="kicker">RETIREMENT ANNUITY · BUDGET 2026</div>
+        <div class="stat-hero">R430,000.</div>
+        <div class="quote" style="font-size: 44px; line-height: 1.25; margin-top: 24px; max-width: 900px; color: white; font-weight: 600;">
+          Most sole operators never claim it.
+        </div>
+        <div class="quote" style="font-size: 28px; line-height: 1.45; margin-top: 32px; max-width: 880px; color: var(--w70); font-weight: 400;">
+          That's the annual RA tax deduction cap.<br>
+          If you're not using it, you're paying tax you don't have to.
+        </div>
+        <div style="font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--w20); letter-spacing: 0.18em; margin-top: 36px;">BUDGET 2026 FIGURES</div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">13 · WED 20 MAY · LINKEDIN <span class="meta">— hff-2026-05-20-li-r430k.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 14 · Thu 21 · Stat — R28,800 -->
+  <div class="group">
+    <div id="p14" class="frame square-1080" data-bg="#080c14">
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="kicker">SA PROFESSIONALS · ANNUAL OVERPAY</div>
+        <div class="stat-hero smaller">R28,800.</div>
+        <div class="quote" style="font-size: 36px; line-height: 1.3; margin-top: 28px; max-width: 920px; color: white; font-weight: 500;">
+          The average amount SA professionals overpay in tax every year.
+        </div>
+        <div class="quote" style="font-size: 26px; line-height: 1.5; margin-top: 28px; max-width: 880px; color: var(--w70); font-weight: 400;">
+          Not a tax problem. A <span class="red" style="color: var(--red);">structure</span> problem.
+        </div>
+        <div style="margin-top: 40px;">
+          <div class="cta-strip">WhatsApp 074 869 3296</div>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">14 · THU 21 MAY · LINKEDIN <span class="meta">— hff-2026-05-21-li-r28k.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 15 · Fri 22 · LinkedIn — work harder -->
+  <div class="group">
+    <div id="p15" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder subject"></div>
+      <div class="photo-tag">B&amp;W · WORKING PERSON · 15%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="quote quote--tight" style="max-width: 900px;">
+          You work hard for the money.<br>
+          Your financial structure should <span class="red">work harder.</span>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">15 · FRI 22 MAY · LINKEDIN <span class="meta">— hff-2026-05-22-li-work-harder.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 16 · Fri 22 · IG repurpose with band -->
+  <div class="group">
+    <div id="p16" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder subject"></div>
+      <div class="photo-tag">B&amp;W · WORKING PERSON · 15%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center; padding-bottom: 200px;">
+        <div class="quote" style="font-size: 80px; line-height: 1.1; max-width: 900px;">
+          Work hard.<br>
+          Structure <span class="red">harder.</span>
+        </div>
+      </div>
+      <div class="sig" style="bottom: 120px;">— K.Kistain</div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-size: 18px; letter-spacing: 0.22em; color: var(--w50);">
+        HFF · humanfirstfinance.co.za
+      </div>
+    </div>
+    <div class="label">16 · FRI 22 MAY · INSTAGRAM <span class="meta">— hff-2026-05-22-ig-work-harder.png · 1080×1080</span></div>
+  </div>
+
+
+  <!-- ────────── WEEK 4 ────────── -->
+  <div class="week-head">WEEK 4 · 25 – 29 MAY</div>
+
+  <!-- 17 · Mon 25 · LinkedIn -->
+  <div class="group">
+    <div id="p17" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder weak"></div>
+      <div class="photo-tag">B&amp;W · EMPTY WORKSPACE · 25%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="quote quote--small" style="max-width: 900px;">
+          Income protection isn't about dying.<br>
+          It's about what happens<br>
+          if you just <span class="red">can't work.</span><br><br>
+          <span style="color: var(--w70); font-weight: 400; font-size: 40px;">Your business doesn't pause.<br>Your rent doesn't pause.<br>But your income does.</span>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">17 · MON 25 MAY · LINKEDIN <span class="meta">— hff-2026-05-25-li-cantwork.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 18 · Mon 25 · IG repurpose tightened -->
+  <div class="group">
+    <div id="p18" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder weak"></div>
+      <div class="photo-tag">B&amp;W · EMPTY WORKSPACE · 25%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center; padding-bottom: 200px;">
+        <div class="quote" style="font-size: 80px; line-height: 1.12; max-width: 900px;">
+          Your business doesn't pause.<br>
+          Your rent doesn't pause.<br>
+          But your <span class="red">income does.</span>
+        </div>
+      </div>
+      <div class="sig" style="bottom: 120px;">— K.Kistain</div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-size: 18px; letter-spacing: 0.22em; color: var(--w50);">
+        HFF · humanfirstfinance.co.za
+      </div>
+    </div>
+    <div class="label">18 · MON 25 MAY · INSTAGRAM <span class="meta">— hff-2026-05-25-ig-incomedoes.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 19 · Tue 26 · Identification with FIGURE IT OUT ghost -->
+  <div class="group">
+    <div id="p19" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder subject"></div>
+      <div class="photo-tag">B&amp;W · ENTREPRENEUR · 15%</div>
+      <div class="ghost-word">FIGURE<br>IT OUT</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center; z-index: 4;">
+        <div class="quote quote--tight" style="max-width: 880px;">
+          Most first-generation business owners figure it out by making expensive <span class="red">mistakes.</span><br><br>
+          <span style="color: var(--w70); font-weight: 400; font-size: 44px;">You don't have to.</span>
+        </div>
+      </div>
+      <div style="position: absolute; left: 64px; bottom: 48px; font-family: 'DM Sans', sans-serif; font-size: 14px; letter-spacing: 0.22em; color: var(--w20); z-index: 5;">
+        074 869 3296
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">19 · TUE 26 MAY · LINKEDIN <span class="meta">— hff-2026-05-26-li-mistakes.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 20 · Wed 27 · 4 steps -->
+  <div class="group">
+    <div id="p20" class="frame square-1080" data-bg="#080c14">
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="padding-top: 130px;">
+        <div class="kicker">EDUCATION · CASH FLOW</div>
+        <div style="font-family: 'Bebas Neue', 'DM Sans', sans-serif; font-weight: 700; font-size: 80px; line-height: 0.98; letter-spacing: 0.01em;">
+          SEPARATE THE MONEY.<br>
+          IN <span class="red">4 STEPS.</span>
+        </div>
+        <div style="margin-top: 40px;">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-text">Open a dedicated business bank account.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-text">Pay yourself a fixed monthly salary from it.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-text">Tax money stays in the account. Don't touch it.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-text">All income in. All personal money out as salary only.</div>
+          </div>
+        </div>
+        <div class="em-italic" style="margin-top: 24px; font-size: 22px;">Simple. But most people never do it.</div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+    </div>
+    <div class="label">20 · WED 27 MAY · LINKEDIN <span class="meta">— hff-2026-05-27-li-4steps.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 21 · Thu 28 · Conversion (vstack) -->
+  <div class="group">
+    <div id="p21" class="frame square-1080" data-bg="#080c14">
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center; padding-top: 130px;">
+        <div class="kicker">ONE TEAM. ONE MONTHLY COST.</div>
+        <div class="vstack">
+          <div>WEBSITE.</div>
+          <div>SOCIAL MEDIA.</div>
+          <div>FINANCE.</div>
+        </div>
+
+        <div class="bullet-list" style="margin-bottom: 36px;">
+          <div class="bullet"><span class="d" style="background: var(--teal);"></span>Website &amp; Brand <span style="color: var(--w50); margin-left: 8px;">— CloudRevolution</span></div>
+          <div class="bullet"><span class="d" style="background: var(--teal);"></span>Social Media <span style="color: var(--w50); margin-left: 8px;">— CloudRevolution</span></div>
+          <div class="bullet"><span class="d" style="background: var(--red);"></span>Financial Advisory <span style="color: var(--w50); margin-left: 8px;">— Human First Finance</span></div>
+        </div>
+
+        <div>
+          <div class="cta-strip" style="font-size: 30px;">WhatsApp 074 869 3296</div>
+        </div>
+      </div>
+      <div class="cobrand"><strong>HFF</strong><span class="x">×</span><strong>CR</strong></div>
+    </div>
+    <div class="label">21 · THU 28 MAY · LINKEDIN <span class="meta">— hff-2026-05-28-li-conversion.png · 1080×1080</span></div>
+  </div>
+
+  <!-- 22 · Thu 28 · Reel thumbnail (9:16) -->
+  <div class="group">
+    <div id="p22" class="frame portrait-9x16" data-bg="#080c14">
+      <div class="grain"></div>
+      <div style="position: absolute; top: 80px; left: 0; right: 0; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 22px; letter-spacing: 0.32em; color: var(--w35);">HFF</div>
+      <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 80px;">
+        <div class="reel-headline" style="font-size: 170px; letter-spacing: 0.01em;">
+          WEBSITE.<br>
+          SOCIAL<br>MEDIA.<br>
+          FINANCE.
+        </div>
+        <div class="reel-sub"><span class="red">One team.</span> See how.</div>
+      </div>
+      <div style="position: absolute; left: 50%; bottom: 90px; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; font-family: 'DM Sans', sans-serif; font-size: 22px; letter-spacing: 0.28em; color: var(--w50);">
+        <strong style="color: white; font-weight: 700;">HFF</strong><span style="color: var(--red);">×</span><strong style="color: white; font-weight: 700;">CR</strong>
+      </div>
+    </div>
+    <div class="label">22 · THU 28 MAY · REEL THUMBNAIL <span class="meta">— hff-2026-05-28-ig-reel-thumb.png · 1080×1920</span></div>
+  </div>
+
+  <!-- 23 · Fri 29 · Month-end emotional -->
+  <div class="group">
+    <div id="p23" class="frame square-1080" data-bg="#080c14">
+      <div class="photo-placeholder weak"></div>
+      <div class="photo-tag">B&amp;W · END OF DAY · 15%</div>
+      <div class="grain"></div>
+      <div class="hff-mark">HFF</div>
+      <div class="content" style="justify-content: center;">
+        <div class="quote quote--small" style="max-width: 920px;">
+          Did your business move forward this month —<br>
+          or just survive?<br><br>
+          <span style="color: var(--w70); font-weight: 400; font-size: 44px;">If the answer is always 'just surviving' —<br><span style="color: var(--red); font-weight: 500;">something needs to change.</span></span>
+        </div>
+      </div>
+      <div class="sig">— K.Kistain</div>
+      <div class="url-tiny">humanfirstfinance.co.za</div>
+    </div>
+    <div class="label">23 · FRI 29 MAY · LINKEDIN <span class="meta">— hff-2026-05-29-li-monthend.png · 1080×1080</span></div>
+  </div>
+
+</div>
+
+<div class="hud">
+  <span class="status" id="status">23 frames ready</span>
+  <button class="alt" onclick="exportOne()">Download current</button>
+  <button onclick="exportAll()">Download all PNGs</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+<script>
+  const exports = [
+    { id: 'p01', name: 'hff-2026-05-11-li-silos.png' },
+    { id: 'p02', name: 'hff-2026-05-11-ig-silos.png' },
+    { id: 'p03', name: 'hff-2026-05-12-li-keeping-up.png' },
+    { id: 'p04', name: 'hff-2026-05-13-li-sole-vs-pty.png' },
+    { id: 'p05', name: 'hff-2026-05-14-li-3people.png' },
+    { id: 'p06', name: 'hff-2026-05-14-li-oneteam.png' },
+    { id: 'p07', name: 'hff-2026-05-14-li-cta.png' },
+    { id: 'p08', name: 'hff-2026-05-14-ig-reel-thumb.png' },
+    { id: 'p09', name: 'hff-2026-05-15-li-difference.png' },
+    { id: 'p10', name: 'hff-2026-05-18-li-never-comes.png' },
+    { id: 'p11', name: 'hff-2026-05-19-li-leadmagnet.png' },
+    { id: 'p12', name: 'hff-2026-05-19-ig-leadmagnet.png' },
+    { id: 'p13', name: 'hff-2026-05-20-li-r430k.png' },
+    { id: 'p14', name: 'hff-2026-05-21-li-r28k.png' },
+    { id: 'p15', name: 'hff-2026-05-22-li-work-harder.png' },
+    { id: 'p16', name: 'hff-2026-05-22-ig-work-harder.png' },
+    { id: 'p17', name: 'hff-2026-05-25-li-cantwork.png' },
+    { id: 'p18', name: 'hff-2026-05-25-ig-incomedoes.png' },
+    { id: 'p19', name: 'hff-2026-05-26-li-mistakes.png' },
+    { id: 'p20', name: 'hff-2026-05-27-li-4steps.png' },
+    { id: 'p21', name: 'hff-2026-05-28-li-conversion.png' },
+    { id: 'p22', name: 'hff-2026-05-28-ig-reel-thumb.png' },
+    { id: 'p23', name: 'hff-2026-05-29-li-monthend.png' },
+  ];
+
+  function setStatus(t) { document.getElementById('status').textContent = t; }
+
+  async function preloadFonts() {
+    // Touch every font we use so document.fonts.ready resolves with them loaded
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;left:-9999px;top:-9999px;visibility:hidden;';
+    probe.innerHTML = `
+      <span style="font-family:'Bebas Neue',sans-serif;font-weight:400">Bebas</span>
+      <span style="font-family:'DM Sans',sans-serif;font-weight:400">DM400</span>
+      <span style="font-family:'DM Sans',sans-serif;font-weight:500">DM500</span>
+      <span style="font-family:'DM Sans',sans-serif;font-weight:600">DM600</span>
+      <span style="font-family:'DM Sans',sans-serif;font-weight:700">DM700</span>
+      <span style="font-family:'Caveat',cursive;font-weight:500">Caveat</span>
+    `;
+    document.body.appendChild(probe);
+    await Promise.all([
+      document.fonts.load("400 16px 'Bebas Neue'"),
+      document.fonts.load("400 16px 'DM Sans'"),
+      document.fonts.load("500 16px 'DM Sans'"),
+      document.fonts.load("600 16px 'DM Sans'"),
+      document.fonts.load("700 16px 'DM Sans'"),
+      document.fonts.load("500 16px 'Caveat'"),
+    ]);
+    await document.fonts.ready;
+    // small breath so layout settles after fonts swap
+    await new Promise(r => setTimeout(r, 200));
+  }
+
+  async function renderNode(item) {
+    const node = document.getElementById(item.id);
+    const opts = { pixelRatio: 2, cacheBust: true, backgroundColor: '#080c14',
+      fontEmbedCSS: window.__fontEmbedCSS || undefined };
+    // do twice — first call sometimes captures pre-font fallback
+    await htmlToImage.toPng(node, opts);
+    return await htmlToImage.toPng(node, opts);
+  }
+
+  async function exportOne() {
+    await preloadFonts();
+    if (!window.__fontEmbedCSS) { try { window.__fontEmbedCSS = await htmlToImage.getFontEmbedCSS(document.body); } catch(e){} }
+    setStatus('Rendering current selection…');
+    // Pick the most-visible frame in viewport
+    let best = null, bestArea = 0;
+    for (const item of exports) {
+      const node = document.getElementById(item.id);
+      if (!node) continue;
+      const r = node.getBoundingClientRect();
+      const visH = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+      const visW = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
+      const area = visH * visW;
+      if (area > bestArea) { bestArea = area; best = item; }
+    }
+    if (!best) { setStatus('No frame visible'); return; }
+    const url = await renderNode(best);
+    const a = document.createElement('a'); a.download = best.name; a.href = url; a.click();
+    setStatus('Saved ' + best.name);
+  }
+
+  async function exportAll() {
+    await preloadFonts();
+    if (!window.__fontEmbedCSS) { try { window.__fontEmbedCSS = await htmlToImage.getFontEmbedCSS(document.body); } catch(e){} }
+    for (let i = 0; i < exports.length; i++) {
+      const item = exports[i];
+      setStatus(`Rendering ${i+1}/${exports.length} — ${item.name}`);
+      try {
+        const url = await renderNode(item);
+        const a = document.createElement('a'); a.download = item.name; a.href = url; a.click();
+        await new Promise(r => setTimeout(r, 450));
+      } catch (e) {
+        console.error(item.name, e);
+      }
+    }
+    setStatus('Done — ' + exports.length + ' files');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>HFF — Static export</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d0a08; font-family: 'League Spartan', sans-serif; }
+  .stage { display: flex; flex-direction: column; gap: 24px; padding: 24px; }
+  .row { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .frame { background: oklch(0.18 0.012 40); position: relative; }
+  .label { color: #a89890; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 8px; font-family: 'League Spartan', sans-serif; }
+  .group { display: flex; flex-direction: column; align-items: flex-start; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- 06 Lockup, dark -->
+  <div class="group">
+    <div id="lockup-dark" class="frame" style="width: 1200px; height: 600px; display: flex; align-items: center; justify-content: center; gap: 5%; padding: 0 6%;">
+      <div style="width: 28%; aspect-ratio: 1; position: relative; flex-shrink: 0;">
+        <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+          <circle cx="50" cy="50" r="34" fill="oklch(0.62 0.21 27)" opacity="0.5" style="filter: blur(8px);"></circle>
+          <circle cx="50" cy="50" r="22" fill="oklch(0.62 0.21 27)"></circle>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="oklch(0.96 0.012 80)" stroke-width="0.8" opacity="0.5" stroke-dasharray="160 220" stroke-linecap="round" transform="rotate(-30 50 50)"></circle>
+        </svg>
+      </div>
+      <div style="text-align: left;">
+        <div style="font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 96px; color: oklch(0.96 0.012 80); line-height: 0.95; letter-spacing: -0.02em; text-transform: lowercase;">humanfirst</div>
+        <div style="font-family: 'League Spartan', sans-serif; font-weight: 400; font-size: 26px; color: oklch(0.78 0.010 80); letter-spacing: 0.46em; text-transform: uppercase; margin-top: 14px;">finance</div>
+      </div>
+    </div>
+    <div class="label">06 · Lockup (dark) — humanfirst-finance-lockup-dark.png</div>
+  </div>
+
+  <!-- 06 Lockup, cream -->
+  <div class="group">
+    <div id="lockup-light" class="frame" style="width: 1200px; height: 600px; display: flex; align-items: center; justify-content: center; gap: 5%; padding: 0 6%; background: oklch(0.96 0.012 80);">
+      <div style="width: 28%; aspect-ratio: 1; position: relative; flex-shrink: 0;">
+        <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+          <circle cx="50" cy="50" r="34" fill="oklch(0.62 0.21 27)" opacity="0.45" style="filter: blur(8px);"></circle>
+          <circle cx="50" cy="50" r="22" fill="oklch(0.62 0.21 27)"></circle>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="oklch(0.18 0.012 40)" stroke-width="0.8" opacity="0.4" stroke-dasharray="160 220" stroke-linecap="round" transform="rotate(-30 50 50)"></circle>
+        </svg>
+      </div>
+      <div style="text-align: left;">
+        <div style="font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 96px; color: oklch(0.18 0.012 40); line-height: 0.95; letter-spacing: -0.02em; text-transform: lowercase;">humanfirst</div>
+        <div style="font-family: 'League Spartan', sans-serif; font-weight: 400; font-size: 26px; color: oklch(0.32 0.010 40); letter-spacing: 0.46em; text-transform: uppercase; margin-top: 14px;">finance</div>
+      </div>
+    </div>
+    <div class="label">06 · Lockup (light) — humanfirst-finance-lockup-light.png</div>
+  </div>
+
+  <!-- 08 HFF. monogram, dark -->
+  <div class="group">
+    <div id="hff-dark" class="frame" style="width: 1024px; height: 1024px; display: flex; align-items: center; justify-content: center; position: relative;">
+      <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+        <circle cx="100" cy="100" r="42" fill="oklch(0.62 0.21 27)" opacity="0.7" style="filter: blur(18px);"></circle>
+        <circle cx="100" cy="100" r="54" fill="none" stroke="oklch(0.96 0.012 80)" stroke-width="0.6" opacity="0.4" stroke-dasharray="160 320" stroke-linecap="round" transform="rotate(-30 100 100)"></circle>
+      </svg>
+      <div style="position: relative; font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 280px; color: oklch(0.96 0.012 80); letter-spacing: -0.02em; line-height: 1;">HFF<span style="color: oklch(0.62 0.21 27);">.</span></div>
+    </div>
+    <div class="label">08 · HFF. monogram (dark, 1:1) — hff-monogram-dark.png</div>
+  </div>
+
+  <!-- 08 HFF. monogram, cream -->
+  <div class="group">
+    <div id="hff-light" class="frame" style="width: 1024px; height: 1024px; display: flex; align-items: center; justify-content: center; position: relative; background: oklch(0.96 0.012 80);">
+      <svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+        <circle cx="100" cy="100" r="42" fill="oklch(0.62 0.21 27)" opacity="0.55" style="filter: blur(18px);"></circle>
+        <circle cx="100" cy="100" r="54" fill="none" stroke="oklch(0.18 0.012 40)" stroke-width="0.6" opacity="0.4" stroke-dasharray="160 320" stroke-linecap="round" transform="rotate(-30 100 100)"></circle>
+      </svg>
+      <div style="position: relative; font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 280px; color: oklch(0.18 0.012 40); letter-spacing: -0.02em; line-height: 1;">HFF<span style="color: oklch(0.62 0.21 27);">.</span></div>
+    </div>
+    <div class="label">08 · HFF. monogram (light, 1:1) — hff-monogram-light.png</div>
+  </div>
+
+  <!-- 08 HFF. monogram, transparent (no background, no orb) -->
+  <div class="group">
+    <div id="hff-mark" style="width: 1024px; height: 1024px; display: flex; align-items: center; justify-content: center; position: relative; background: transparent;">
+      <div style="position: relative; font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 280px; color: oklch(0.18 0.012 40); letter-spacing: -0.02em; line-height: 1;">HFF<span style="color: oklch(0.62 0.21 27);">.</span></div>
+    </div>
+    <div class="label">Mark only (dark text, transparent bg) — hff-mark-dark.png</div>
+  </div>
+
+  <div class="group">
+    <div id="hff-mark-cream" style="width: 1024px; height: 1024px; display: flex; align-items: center; justify-content: center; position: relative; background: transparent;">
+      <div style="position: relative; font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 280px; color: oklch(0.96 0.012 80); letter-spacing: -0.02em; line-height: 1;">HFF<span style="color: oklch(0.62 0.21 27);">.</span></div>
+    </div>
+    <div class="label">Mark only (cream text, transparent bg) — hff-mark-cream.png</div>
+  </div>
+
+</div>
+
+<div style="position: fixed; bottom: 16px; right: 16px; display: flex; gap: 8px; z-index: 100;">
+  <button onclick="exportAll()" style="padding: 12px 20px; background: oklch(0.62 0.21 27); color: white; border: none; font-family: 'League Spartan', sans-serif; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 4px;">Download all PNGs</button>
+</div>
+
+<script src="https://unpkg.com/html-to-image@1.11.13/dist/html-to-image.min.js"></script>
+<script>
+  const exports = [
+    { id: 'lockup-dark', name: 'humanfirst-finance-lockup-dark.png', bg: 'oklch(0.18 0.012 40)' },
+    { id: 'lockup-light', name: 'humanfirst-finance-lockup-light.png', bg: 'oklch(0.96 0.012 80)' },
+    { id: 'hff-dark', name: 'hff-monogram-dark.png', bg: 'oklch(0.18 0.012 40)' },
+    { id: 'hff-light', name: 'hff-monogram-light.png', bg: 'oklch(0.96 0.012 80)' },
+    { id: 'hff-mark', name: 'hff-mark-dark.png', bg: null },
+    { id: 'hff-mark-cream', name: 'hff-mark-cream.png', bg: null },
+  ];
+
+  async function exportAll() {
+    await document.fonts.ready;
+    for (const item of exports) {
+      const node = document.getElementById(item.id);
+      const opts = { pixelRatio: 2, cacheBust: true };
+      if (item.bg) opts.backgroundColor = item.bg;
+      const dataUrl = await htmlToImage.toPng(node, opts);
+      const a = document.createElement('a');
+      a.download = item.name;
+      a.href = dataUrl;
+      a.click();
+      await new Promise(r => setTimeout(r, 400));
+    }
+  }
+</script>
+</body>
+</html>

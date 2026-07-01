@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Allura&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0A0A0A; font-family:'League Spartan',sans-serif; padding:36px; display:flex; flex-direction:column; gap:28px; }
+  .label { font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:14px; }
+  .pairs { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .pair-card { padding:20px; display:flex; flex-direction:column; gap:10px; }
+  .pair-card.do   { background:rgba(238,58,58,.07); border:1px solid rgba(238,58,58,.22); }
+  .pair-card.dont { background:#1A1A1A; border:1px solid rgba(255,255,255,.06); }
+  .pair-marker { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .pair-marker.do   { color:#EE3A3A; }
+  .pair-marker.dont { color:rgba(255,255,255,.3); }
+  .pair-example { font-size:18px; font-weight:700; color:#fff; line-height:1.25; }
+  .pair-example .r { color:#EE3A3A; }
+  .pair-example .dim { color:rgba(255,255,255,.3); }
+  .pair-reason { font-size:10px; color:rgba(255,255,255,.4); line-height:1.55; }
+  hr { border:none; border-top:1px solid rgba(255,255,255,.07); }
+</style>
+</head>
+<body>
+  <div>
+    <div class="label">Red Accent</div>
+    <div class="pairs">
+      <div class="pair-card do">
+        <div class="pair-marker do">✓ Correct</div>
+        <div class="pair-example">You're not paying for advice.<br>You're paying for <span class="r">clarity</span>.</div>
+        <div class="pair-reason">One phrase. The reframe lands. Red is the punch.</div>
+      </div>
+      <div class="pair-card dont">
+        <div class="pair-marker dont">✗ Wrong</div>
+        <div class="pair-example dim">You're <span style="color:rgba(238,58,58,.5);">not</span> paying for <span style="color:rgba(238,58,58,.5);">advice</span>.<br>You're paying for <span style="color:rgba(238,58,58,.5);">clarity</span>.</div>
+        <div class="pair-reason">Multiple red words. Accent loses all power.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <div class="label">Typography</div>
+    <div class="pairs">
+      <div class="pair-card do">
+        <div class="pair-marker do">✓ Correct</div>
+        <div class="pair-example" style="font-size:22px;">Everyone has a money story.<br>Some save, some spend,<br>some <span class="r">invest</span>.</div>
+        <div class="pair-reason">League Spartan Bold. Short lines. Generous leading. Bold and direct.</div>
+      </div>
+      <div class="pair-card dont">
+        <div class="pair-marker dont">✗ Wrong</div>
+        <div class="pair-example dim" style="font-size:13px;font-weight:400;line-height:1.6;">Everyone has a unique relationship with money that has been shaped by their upbringing, environment, and personal experiences over many years of life.</div>
+        <div class="pair-reason">Too small, too long, wrong weight. Never paragraph copy on a post.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <div class="label">CTA Prompt</div>
+    <div class="pairs">
+      <div class="pair-card do">
+        <div class="pair-marker do">✓ Correct</div>
+        <div class="pair-example"><span class="r">Agree or disagree?</span></div>
+        <div class="pair-reason">One short prompt. Red gives stronger pull. 32px below body.</div>
+      </div>
+      <div class="pair-card dont">
+        <div class="pair-marker dont">✗ Wrong</div>
+        <div class="pair-example dim" style="font-size:14px;">Tap the link in our bio to learn more about how we can help you with your finances! 💰</div>
+        <div class="pair-reason">Long, salesy, with emoji. Never. Keep CTAs to the four sanctioned prompts or close variants.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <div class="label">Photography</div>
+    <div class="pairs">
+      <div class="pair-card do">
+        <div class="pair-marker do">✓ Correct</div>
+        <div style="height:90px;background:repeating-linear-gradient(135deg,#222 0,#222 8px,#111 8px,#111 16px);position:relative;">
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,.5);">B&W · 55% overlay · subject lower-right</div>
+        </div>
+        <div class="pair-reason">Desaturated. High contrast. Top-left quadrant clean. Overlay protects legibility.</div>
+      </div>
+      <div class="pair-card dont">
+        <div class="pair-marker dont">✗ Wrong</div>
+        <div style="height:90px;background:linear-gradient(135deg,#4a90d9,#7b68ee);display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,.7);">Coloured photo / decorative gradient</div>
+        <div class="pair-reason">Never colour photography. Never gradients replacing imagery.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <div class="label">Signature</div>
+    <div class="pairs">
+      <div class="pair-card do">
+        <div class="pair-marker do">✓ Correct</div>
+        <div style="text-align:right;">
+          <span style="font-family:'Allura',cursive;font-size:48px;color:#fff;line-height:1;">-K.Kistain</span>
+        </div>
+        <div class="pair-reason">Bottom-right. Allura/Great Vibes script. White. 64px from edges. Always present.</div>
+      </div>
+      <div class="pair-card dont">
+        <div class="pair-marker dont">✗ Wrong</div>
+        <div style="text-align:left;">
+          <span style="font-family:'League Spartan',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.6);">— K. KISTAIN | HUMAN FIRST FINANCE</span>
+        </div>
+        <div class="pair-reason">Don't use sans-serif. Don't add the brand name twice. Don't ALL CAPS the signature.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

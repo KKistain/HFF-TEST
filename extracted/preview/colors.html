@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#111; font-family:'League Spartan',sans-serif; padding:32px; display:flex; flex-direction:column; gap:24px; }
+  .row { display:flex; gap:12px; align-items:stretch; }
+  .swatch {
+    flex:1; padding:20px 16px 14px;
+    display:flex; flex-direction:column; justify-content:flex-end; min-height:110px;
+  }
+  .swatch-name { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin-bottom:4px; }
+  .swatch-hex  { font-size:14px; font-weight:600; font-family:monospace; }
+  .swatch-desc { font-size:11px; opacity:.55; margin-top:3px; }
+
+  .s-black     { background:#0A0A0A; color:#fff; border:1px solid #333; }
+  .s-surface   { background:#1A1A1A; color:#fff; border:1px solid #333; }
+  .s-charcoal  { background:#2B2B2B; color:#fff; border:1px solid #333; }
+  .s-white     { background:#FFFFFF; color:#0A0A0A; }
+  .s-white80   { background:rgba(255,255,255,0.80); color:#0A0A0A; }
+  .s-red       { background:#EE3A3A; color:#fff; }
+  .s-redhover  { background:#C92A2A; color:#fff; }
+  .s-overlay   {
+    background:linear-gradient(135deg,#3a3a3a,#1a1a1a);
+    color:#fff; position:relative;
+  }
+  .s-overlay::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.55); }
+  .s-overlay > * { position:relative; z-index:1; }
+
+  .label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.35); margin-bottom:8px; }
+</style>
+</head>
+<body>
+  <div class="label">Backgrounds</div>
+  <div class="row">
+    <div class="swatch s-black">
+      <div class="swatch-name">Black</div>
+      <div class="swatch-hex">#0A0A0A</div>
+      <div class="swatch-desc">Primary background — text-only posts</div>
+    </div>
+    <div class="swatch s-surface">
+      <div class="swatch-name">Surface</div>
+      <div class="swatch-hex">#1A1A1A</div>
+      <div class="swatch-desc">Lifted dark grey — when imagery sits behind</div>
+    </div>
+    <div class="swatch s-charcoal">
+      <div class="swatch-name">Charcoal</div>
+      <div class="swatch-hex">#2B2B2B</div>
+      <div class="swatch-desc">Tertiary surface, dividers on dark</div>
+    </div>
+  </div>
+
+  <div class="label">Text</div>
+  <div class="row">
+    <div class="swatch s-white">
+      <div class="swatch-name">White</div>
+      <div class="swatch-hex">#FFFFFF</div>
+      <div class="swatch-desc">Headlines, body, signature</div>
+    </div>
+    <div class="swatch s-white80">
+      <div class="swatch-name">White 80</div>
+      <div class="swatch-hex">rgba(255,255,255,.80)</div>
+      <div class="swatch-desc">Secondary body text on dark</div>
+    </div>
+  </div>
+
+  <div class="label">Accent</div>
+  <div class="row">
+    <div class="swatch s-red">
+      <div class="swatch-name">Red</div>
+      <div class="swatch-hex">#EE3A3A</div>
+      <div class="swatch-desc">One phrase per post — the tension word</div>
+    </div>
+    <div class="swatch s-redhover">
+      <div class="swatch-name">Red Deep</div>
+      <div class="swatch-hex">#C92A2A</div>
+      <div class="swatch-desc">Hover / pressed (web only)</div>
+    </div>
+  </div>
+
+  <div class="label">Overlay</div>
+  <div class="row">
+    <div class="swatch s-overlay">
+      <div class="swatch-name">Image overlay</div>
+      <div class="swatch-hex">rgba(0,0,0,0.55)</div>
+      <div class="swatch-desc">Sits between B&W photo and text</div>
+    </div>
+  </div>
+</body>
+</html>

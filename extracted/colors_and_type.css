@@ -1,0 +1,161 @@
+/* ============================================================
+   Human First Finance — Design Tokens
+   Updated spec — 1080×1350 (4:5) Instagram feed
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Allura&family=Great+Vibes&display=swap');
+
+:root {
+  /* ── Colours ─────────────────────────────────────────────── */
+  --hff-black:        #0A0A0A;      /* Primary background — text-only posts */
+  --hff-surface:      #1A1A1A;      /* Lifted dark grey when imagery sits behind */
+  --hff-charcoal:     #2B2B2B;      /* Tertiary surface, dividers on dark */
+
+  --hff-white:        #FFFFFF;      /* Primary text, headlines, signature */
+  --hff-white-80:     rgba(255,255,255,0.80); /* Secondary body text on dark */
+
+  --hff-red:          #EE3A3A;      /* Accent — emphasis words, CTAs, key phrases */
+  --hff-red-deep:     #C92A2A;      /* Hover/pressed (web only) */
+
+  --hff-overlay:      rgba(0,0,0,0.55); /* Image darkening overlay */
+
+  /* Legacy aliases (back-compat) */
+  --hff-bg:           var(--hff-black);
+  --hff-text:         var(--hff-white);
+  --hff-accent:       var(--hff-red);
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --hff-font-display: 'League Spartan', system-ui, sans-serif;
+  --hff-font-script:  'Allura', 'Great Vibes', cursive;
+
+  /* Social post scale (1080×1350 canvas) */
+  --hff-text-header-mark: 48px;     /* "Human First Finance" lockup */
+  --hff-text-category:    64px;     /* SAVERS, SPENDERS, INVESTORS */
+  --hff-text-headline:    54px;     /* Main message body */
+  --hff-text-cta:         44px;     /* "Agree or disagree?" */
+  --hff-text-signature:   88px;     /* -K.Kistain script */
+
+  /* Web/proposal scale (16px base) */
+  --hff-text-display:     48px;
+  --hff-text-h1:          36px;
+  --hff-text-h2:          28px;
+  --hff-text-body:        18px;
+  --hff-text-small:       14px;
+
+  --hff-leading-tight:    1.15;
+  --hff-leading-headline: 1.25;
+  --hff-leading-cta:      1.3;
+  --hff-leading-body:     1.5;
+
+  --hff-track-category:   2px;      /* Letter-spacing for category labels */
+
+  /* ── Spacing (8px base) ─────────────────────────────────── */
+  --hff-space-xs:   8px;
+  --hff-space-sm:   16px;
+  --hff-space-md:   32px;
+  --hff-space-lg:   64px;
+  --hff-space-xl:   96px;   /* Social post padding from edges */
+  --hff-space-2xl:  128px;
+
+  /* ── Shape ───────────────────────────────────────────────── */
+  --hff-radius:     0;      /* Always square — never rounded */
+}
+
+/* ── Semantic Roles ───────────────────────────────────────── */
+
+.hff-header-mark {
+  font-family: var(--hff-font-display);
+  font-weight: 700;
+  font-size: var(--hff-text-header-mark);
+  line-height: var(--hff-leading-tight);
+  color: var(--hff-white);
+  letter-spacing: 0;
+}
+
+.hff-category {
+  font-family: var(--hff-font-display);
+  font-weight: 700;
+  font-size: var(--hff-text-category);
+  line-height: 1.1;
+  letter-spacing: var(--hff-track-category);
+  text-transform: uppercase;
+  color: var(--hff-white);
+}
+
+.hff-headline {
+  font-family: var(--hff-font-display);
+  font-weight: 700;
+  font-size: var(--hff-text-headline);
+  line-height: var(--hff-leading-headline);
+  color: var(--hff-white);
+  text-wrap: pretty;
+}
+
+.hff-cta {
+  font-family: var(--hff-font-display);
+  font-weight: 700;
+  font-size: var(--hff-text-cta);
+  line-height: var(--hff-leading-cta);
+  color: var(--hff-white);
+}
+
+.hff-cta--red,
+.hff-emphasis {
+  color: var(--hff-red);
+}
+
+.hff-signature {
+  font-family: var(--hff-font-script);
+  font-weight: 400;
+  font-size: var(--hff-text-signature);
+  line-height: 1;
+  color: var(--hff-white);
+}
+
+/* ── Card Shell — 1080×1350 (4:5) ────────────────────────── */
+.hff-post {
+  width: 1080px;
+  aspect-ratio: 4 / 5;
+  background: var(--hff-black);
+  color: var(--hff-white);
+  font-family: var(--hff-font-display);
+  font-weight: 700;
+  padding: var(--hff-space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.hff-post--image-backed { background: var(--hff-surface); }
+
+.hff-post__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  z-index: 0;
+}
+
+.hff-post__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hff-overlay);
+  z-index: 1;
+}
+
+.hff-post__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.hff-post__sig {
+  position: absolute;
+  bottom: var(--hff-space-lg);
+  right: var(--hff-space-lg);
+  z-index: 3;
+}

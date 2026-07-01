@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (in case anyone re-runs extracted/ tooling)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Python (extracted/make_ig.py)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local Claude / tooling state
+.claude/
+.agents/
+skills-lock.json

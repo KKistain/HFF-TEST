@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0A0A0A; font-family:'League Spartan',sans-serif; padding:36px; display:flex; flex-direction:column; gap:24px; }
+  .label { font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:12px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .thumb {
+    aspect-ratio:4/5; background:#1A1A1A; position:relative; overflow:hidden;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .thumb::before {
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(135deg,#222 0,#222 8px,#1a1a1a 8px,#1a1a1a 16px);
+    filter:grayscale(1); opacity:.55;
+  }
+  .thumb::after {
+    content:""; position:absolute; inset:0; background:rgba(0,0,0,0.55);
+  }
+  .thumb-label {
+    position:absolute; inset:0; padding:12px;
+    font-size:11px; font-weight:700; color:#fff; line-height:1.25;
+    display:flex; flex-direction:column; justify-content:flex-end; z-index:1;
+  }
+  .thumb-tag {
+    display:inline-block; background:rgba(0,0,0,.7); padding:3px 7px;
+    font-size:9px; font-weight:700; color:rgba(255,255,255,.65); margin-bottom:6px;
+    width:fit-content; letter-spacing:.06em; text-transform:uppercase;
+  }
+  hr { border:none; border-top:1px solid rgba(255,255,255,.07); }
+  .rules { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .rule-card { background:#1A1A1A; border:1px solid rgba(255,255,255,.06); padding:18px; }
+  .rule-title { font-size:11px; font-weight:700; margin-bottom:10px; letter-spacing:.06em; }
+  .rule-text  { font-size:10px; color:rgba(255,255,255,.5); line-height:1.75; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="label">Style Options</div>
+    <div class="grid">
+      <div class="thumb">
+        <div class="thumb-label"><div class="thumb-tag">Documentary</div>Real people · working / thinking / walking</div>
+      </div>
+      <div class="thumb">
+        <div class="thumb-label"><div class="thumb-tag">Film still</div>Godfather-era cinema · high contrast B&W</div>
+      </div>
+      <div class="thumb">
+        <div class="thumb-label"><div class="thumb-tag">Cartoon still</div>Looney Tunes · Tom &amp; Jerry · SpongeBob</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <div class="label">Subject Placement</div>
+    <div class="grid">
+      <div class="thumb">
+        <div class="thumb-label"><div class="thumb-tag">Lower-right</div>Subject sits in bottom right · top-left clean</div>
+      </div>
+      <div class="thumb">
+        <div class="thumb-label"><div class="thumb-tag">Full frame</div>Subject fills · text floats over heaviest overlay</div>
+      </div>
+      <div class="thumb">
+        <div class="thumb-label"><div class="thumb-tag">Negative space</div>Subject small in frame · room to breathe</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <div class="label">Photography Rules</div>
+    <div class="rules">
+      <div class="rule-card">
+        <div class="rule-title" style="color:#EE3A3A;">Always</div>
+        <div class="rule-text">
+          Black and white · desaturate 100%<br>
+          Dark overlay (40–60% black) when text sits on image<br>
+          Subject in lower-right or full-frame<br>
+          Top-left quadrant readable for the headline<br>
+          High contrast — expose for shadows<br>
+          Optional subtle grain for "film still" feel
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-title" style="color:rgba(255,255,255,.4);">Never</div>
+        <div class="rule-text">
+          Colour photography<br>
+          Stock-photo handshake-meeting-suit clichés<br>
+          (unless ironic or earned)<br>
+          Bright / flat-lit scenes<br>
+          Busy subjects in the top-left<br>
+          Charts, infographics, or screens as background
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:rgba(238,58,58,.08);border:1px solid rgba(238,58,58,.2);padding:14px 16px;">
+    <div style="font-size:10px;font-weight:700;color:#EE3A3A;margin-bottom:6px;letter-spacing:.06em;">Safe Zone Rule</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.55);line-height:1.6;">
+      Headline lives in the top-left. Keep that quadrant of the photo quiet — minimal detail, deeper exposure, or negative space. Subjects naturally shift toward the right third or bottom half so text legibility never fights the image.
+    </div>
+  </div>
+</body>
+</html>
